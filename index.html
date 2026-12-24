@@ -22,7 +22,7 @@
 /* The page is a workbook. Colours are Excel's own: the green selection frame and the Good / Bad / Neutral cell styles */
 :root{--bg:#fff;--line:#e3e6e4;--line2:#c9cfcb;--head:#f3f5f4;--headink:#5b645e;--ink:#141916;--mut:#525c56;--g:#107c41;--gi:#0c6b37;--gs:#e5f2ea;--btn:#107c41;--btnh:#0c6334;
   --ok:#c6efce;--oki:#005a00;--bad:#ffc7ce;--badi:#9c0006;--mid:#ffeb9c;--midi:#7a4600;--inf:#d9e8f6;--infi:#1b4a75;--paper:#fff;--pline:#d8dcda;--sh:20,40,28;
-  --rh:46px;--row:28px;--fb:46px;--ch:24px;--tab:42px;--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.65,0,.2,1);color-scheme:light}
+  --rh:46px;--row:28px;--ch:24px;--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.65,0,.2,1);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131614;--line:#262b28;--line2:#3d4540;--head:#1b1f1c;--headink:#98a39c;--ink:#eef2ef;--mut:#a7b1ab;--g:#4cc38a;--gi:#6fd6a3;--gs:#173425;--btn:#17804a;--btnh:#1b9155;
   --ok:#17452b;--oki:#a5ebbf;--bad:#51202a;--badi:#ffc2c8;--mid:#493c12;--midi:#ffe08a;--inf:#1c3850;--infi:#b5d8f7;--paper:#f7f8f7;--pline:#d8dcda;--sh:0,0,0;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#131614;--line:#262b28;--line2:#3d4540;--head:#1b1f1c;--headink:#98a39c;--ink:#eef2ef;--mut:#a7b1ab;--g:#4cc38a;--gi:#6fd6a3;--gs:#173425;--btn:#17804a;--btnh:#1b9155;
@@ -30,7 +30,7 @@
 @font-face{font-family:"Archivo Fallback";src:local("Arial");size-adjust:99%;ascent-override:89%;descent-override:21%}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--fb) + var(--ch) + 28px);-webkit-text-size-adjust:100%;scrollbar-color:var(--line2) var(--head)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--line2) var(--head)}
 body{background:var(--bg);color:var(--ink);font:400 17px/28px Archivo,"Archivo Fallback",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--g);color:var(--bg)}
 a{color:inherit}
@@ -42,22 +42,14 @@ button{cursor:pointer;touch-action:manipulation}
 .skip{position:fixed;left:8px;top:-60px;z-index:60;background:var(--btn);color:#fff;padding:8px 16px}.skip:focus{top:6px}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* formula bar, column letters, sheet tabs: the site's navigation */
-.fbar{position:sticky;top:0;z-index:30;height:var(--fb);display:flex;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line2);font-size:14.5px;line-height:1.2}
-.fbar>*{display:flex;align-items:center}
-.nb{width:96px;justify-content:center;border-right:1px solid var(--line2);text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fx{padding:0 12px 0 14px;font:italic 600 16px/1 Georgia,serif;color:var(--mut)}
-.fxt{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block!important;align-self:center;line-height:var(--fb)}
-.fbar a.lk,.fbar button{padding:0 16px;border:0;border-left:1px solid var(--line);background:none;text-decoration:none;font-weight:600;white-space:nowrap;transition:background-color .15s,color .15s}
-.cols{position:sticky;top:var(--fb);z-index:29;height:var(--ch);padding-left:var(--rh);display:grid;grid-template-columns:repeat(12,1fr);background:var(--head);border-bottom:1px solid var(--line2);font-size:12px;line-height:var(--ch);text-align:center;color:var(--headink)}
+/* header: a small pill in the middle, under the sheet's column letters */
+.top{position:fixed;top:calc(var(--ch) + 10px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 24px);padding:4px 5px 4px 20px;border:1px solid var(--line2);border-radius:99px;background:var(--bg);box-shadow:0 12px 28px -14px rgba(var(--sh),.4);font-size:16px;line-height:1.2}
+.top a{display:flex;align-items:center;min-height:40px;border-radius:99px;text-decoration:none;white-space:nowrap}.top .logo{padding-right:12px;font-size:17.5px;font-weight:680;letter-spacing:-.025em}.top nav{display:flex;gap:2px}.top nav a{padding:0 14px;font-weight:550;transition:background-color .15s,color .15s}.top nav a[aria-current]{background:var(--gs);color:var(--gi)}.top button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:99px;background:none;transition:background-color .15s,color .15s}
+.cols{position:sticky;top:0;z-index:29;height:var(--ch);padding-left:var(--rh);display:grid;grid-template-columns:repeat(12,1fr);background:var(--head);border-bottom:1px solid var(--line2);font-size:12px;line-height:var(--ch);text-align:center;color:var(--headink)}
 .cols span{border-left:1px solid var(--line2);transition:background-color .25s,color .25s}.cols span.on{background:var(--gs);color:var(--gi);font-weight:700;box-shadow:inset 0 -2px var(--g)}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--tab);display:flex;align-items:stretch;padding-left:var(--rh);background:var(--head);border-top:1px solid var(--line2);font-size:14px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs a{display:flex;align-items:center;padding:0 18px;text-decoration:none;color:var(--mut);white-space:nowrap;border-right:1px solid var(--line2);transition:background-color .15s,color .15s}
-.tabs a[aria-current]{background:var(--bg);color:var(--gi);font-weight:700;box-shadow:inset 0 -3px var(--g)}
-.tabs .end{margin-left:auto;border-right:0;border-left:1px solid var(--line2);color:var(--ink);font-weight:600}
 
 /* the sheet */
-main{position:relative;padding-bottom:var(--tab)}
+main{position:relative}
 .nums{position:absolute;left:0;top:0;bottom:0;width:var(--rh);overflow:hidden;background:var(--head);border-right:1px solid var(--line2);color:var(--headink);font-size:12px;line-height:var(--row);text-align:center;white-space:pre;font-variant-numeric:tabular-nums}
 .nums i{position:absolute;left:0;right:0;top:0;height:0;background:var(--gs);box-shadow:inset -2px 0 var(--g);mix-blend-mode:multiply;transition:transform .45s var(--eio),height .45s var(--eio)}
 :root[data-theme=dark] .nums i{mix-blend-mode:screen}
@@ -65,7 +57,7 @@ main{position:relative;padding-bottom:var(--tab)}
 .r{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .c{background:var(--bg);box-shadow:inset 1px 0 var(--line),inset 0 1px var(--line);padding:0 calc(100%*0) 0 0}
 .gap{height:calc(var(--row)*var(--n,3))}
-section{position:relative;scroll-margin-top:calc(var(--fb) + var(--ch))}
+section{position:relative;scroll-margin-top:calc(var(--ch) + 40px)}
 #sel{position:absolute;left:0;top:0;width:0;height:0;border:2px solid var(--g);pointer-events:none;z-index:6;transition:transform .5s var(--eio),width .5s var(--eio),height .5s var(--eio),opacity .2s}
 #sel::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;background:var(--g);border:1.5px solid var(--bg)}
 h1,h2,h3{font-weight:680;font-stretch:104%;letter-spacing:-.03em;text-wrap:balance}
@@ -78,11 +70,11 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
 .btn.b2{background:var(--bg);color:var(--ink);border-color:var(--line2)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.62;cursor:progress}
 .st{display:inline-block;padding:0 9px;font-size:.86em;font-weight:650;white-space:nowrap;letter-spacing:.005em}
 .st.RECEIVED{background:var(--ok);color:var(--oki)}.st.PARTIAL{background:var(--mid);color:var(--midi)}.st.NOT{background:var(--bad);color:var(--badi)}.st.ORDERED,.st.OPEN{background:var(--inf);color:var(--infi)}
-@media (hover:hover) and (pointer:fine){.fbar a.lk:hover,.fbar button:hover,.tabs a:hover{background:var(--gs);color:var(--gi)}.btn:hover:not(:disabled){background:var(--btnh);border-color:var(--btnh)}.btn.b2:hover{background:var(--gs);border-color:var(--g);color:var(--gi)}.q button:hover b{color:var(--gi)}.dash button:hover .bt{text-decoration:underline;text-underline-offset:3px}.slc button:hover{border-color:var(--g)}}
+@media (hover:hover) and (pointer:fine){.top nav a:hover,.top button:hover{background:var(--gs);color:var(--gi)}.btn:hover:not(:disabled){background:var(--btnh);border-color:var(--btnh)}.btn.b2:hover{background:var(--gs);border-color:var(--g);color:var(--gi)}.q button:hover b{color:var(--gi)}.dash button:hover .bt{text-decoration:underline;text-underline-offset:3px}.slc button:hover{border-color:var(--g)}}
 
 /* overview */
-.hero{display:flex;flex-direction:column;min-height:calc(100svh - var(--fb) - var(--ch) - var(--tab))}
-.hero .txt{grid-column:1/13;padding:clamp(20px,4.2vh,44px) 28px clamp(14px,2.4vh,26px)}
+.hero{display:flex;flex-direction:column;min-height:calc(100svh - var(--ch))}
+.hero .txt{grid-column:1/13;padding:calc(60px + clamp(20px,4.4vh,46px)) 28px clamp(14px,2.4vh,26px)}
 .intro{grid-column:1/8;padding:16px 28px 22px}.hero .lead{font-size:18.5px;line-height:27px}
 .hero .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .facts{grid-column:8/13;display:grid;grid-template-columns:1fr 1fr;margin:0}.facts div{display:flex;flex-direction:column;justify-content:center;padding:6px 28px;box-shadow:inset 1px 0 var(--line),inset 0 1px var(--line)}.facts dt{order:2;color:var(--mut);font-size:15px;line-height:20px}.facts dd{font-size:34px;line-height:38px;font-weight:680;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -115,7 +107,7 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
 
 /* one line, six steps */
 .jr{align-items:start}.jt{grid-column:1/6}.jt li{list-style:none;min-height:66vh;display:flex;flex-direction:column;justify-content:center;padding:0 40px 0 28px}.jt ol{padding:calc(17vh - 70px) 0 calc(17vh - 42px)}.jt h3{font-size:clamp(26px,2.5vw,38px);line-height:1.08;letter-spacing:-.03em;color:var(--mut);transition:color .3s}.jt p{margin-top:12px;color:var(--mut);max-width:38ch}.jt li.on h3{color:var(--ink)}
-.jv{grid-column:6/13;position:sticky;top:calc(var(--fb) + var(--ch));height:calc(100vh - var(--fb) - var(--ch) - var(--tab));height:calc(100svh - var(--fb) - var(--ch) - var(--tab));display:flex;flex-direction:column;overflow:clip}
+.jv{grid-column:6/13;position:sticky;top:calc(var(--ch) + 68px);height:calc(100vh - var(--ch) - 68px);height:calc(100svh - var(--ch) - 68px);display:flex;flex-direction:column;overflow:clip}
 .desk{position:relative;flex:1;min-height:0;background:var(--head);box-shadow:inset 1px 0 var(--line2)}
 .desk>div{position:absolute;transition:opacity .35s,transform .55s var(--eio)}
 .win{left:8%;top:0;bottom:0;margin:auto 0;height:max-content;width:84%;background:var(--bg);border:1px solid var(--line2);box-shadow:0 18px 40px rgba(var(--sh),.13)}
@@ -137,10 +129,10 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
 
 /* the live workbook */
 .wb{border-top:2px solid var(--g);border-bottom:1px solid var(--line2);background:var(--bg);position:relative;z-index:7}
-.wfx{display:none}
+.wfx{display:flex;align-items:center;min-height:46px;border-bottom:1px solid var(--line2);font-size:16px;line-height:1.35}.wfx b{flex:none;width:76px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}.wfx i{flex:none;padding:0 14px;border-left:1px solid var(--line2);font:italic 600 16px/1 Georgia,serif;color:var(--mut)}.wfx span{padding:9px 18px 9px 0}.wb:has(#s-dash:not([hidden])) .wfx{display:none}
 .wt{display:flex;border-bottom:1px solid var(--line2);background:var(--head);overflow-x:auto;scrollbar-width:none}.wt button{min-height:50px;padding:0 24px;border:0;border-right:1px solid var(--line2);background:none;color:var(--mut);font-weight:600;white-space:nowrap;transition:background-color .15s,color .15s}.wt button[aria-selected=true]{background:var(--bg);color:var(--gi);box-shadow:inset 0 3px var(--g)}.wt button:focus-visible{outline-offset:-4px}
 .tb{display:flex;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line2)}.tb .find{flex:1 1 300px;border:0;min-height:58px}.slc{display:flex;flex-wrap:wrap;gap:8px;padding:9px 16px}.slc button{min-height:40px;padding:0 14px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600;color:var(--mut);transition:border-color .15s,background-color .15s,color .15s}.slc button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}.cnt{padding:0 20px 0 8px;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
-.sc{height:min(560px,62vh);overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--line2) transparent}.sc .t th{position:sticky;top:0;z-index:2;background:var(--btn);color:#fff;border-color:rgba(255,255,255,.22);height:40px;font-size:14px}.sc .t td{cursor:cell}.sc .t tr.f td{border-top:1px solid var(--line2)}.sc .t td.ref{font-weight:650}.sc .t :is(th,td):first-child{position:sticky;left:0;z-index:1;background:var(--bg)}.sc .t th:first-child{z-index:3;background:var(--btn)}.sc td:focus{outline:2px solid var(--g);outline-offset:-2px;border-radius:0}.sc mark{background:#ffd84d;color:#141916}.lk2{color:var(--gi);text-decoration:underline;text-underline-offset:3px}
+.sc{height:min(560px,62vh);overflow:auto;overscroll-behavior-x:contain;scrollbar-color:var(--line2) transparent}.sc .t th{position:sticky;top:0;z-index:2;background:var(--btn);color:#fff;border-color:rgba(255,255,255,.22);height:40px;font-size:14px}.sc .t td{cursor:cell}.sc .t tr.f td{border-top:1px solid var(--line2)}.sc .t td.ref{font-weight:650}.sc .t :is(th,td):first-child{position:sticky;left:0;z-index:1;background:var(--bg)}.sc .t th:first-child{z-index:3;background:var(--btn)}.sc td:focus{outline:2px solid var(--g);outline-offset:-2px;border-radius:0}.sc mark{background:#ffd84d;color:#141916}.lk2{color:var(--gi);text-decoration:underline;text-underline-offset:3px}
 .none{padding:60px 24px;text-align:center;font-size:18px}
 .dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}.kp{grid-column:1/13;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line2)}.kp div{padding:18px 24px;border-right:1px solid var(--line)}.kp b{display:block;font-size:42px;line-height:1.05;font-weight:680;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.kp span{color:var(--mut);font-size:15px}
 .fig{grid-column:span 6;padding:20px 24px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.fig h3{font-size:18px;margin-bottom:12px}.fig button{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:12px;width:100%;min-height:36px;padding:0;border:0;background:none;text-align:left;font-size:15.5px}.bar{display:flex;height:18px}.bar i{display:block;height:100%}.bn{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
@@ -168,15 +160,15 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
 .foot{grid-column:1/13;padding:18px 28px 22px;color:var(--mut);font-size:15px;line-height:23px;box-shadow:inset 0 1px var(--line2)}
 
 @media (max-width:1100px){.intro{grid-column:1/13}.facts{grid-column:1/13;grid-template-columns:repeat(4,1fr)}.facts div{padding:12px 28px}.qh{grid-column:1/13}.sc .t{font-size:14.5px}.code{grid-column:1/13}.mods{grid-column:1/13}.sk{grid-template-columns:repeat(3,1fr)}.pg{left:14%;width:72%}.win{left:5%;width:90%}.ans .t,.ln .t{font-size:14px}.ans .t :is(th,td),.ln .t :is(th,td){padding:0 7px}}
+@media (max-width:960px){#qa .hp{display:none}}
 @media (max-width:820px){
- :root{--rh:0px;--ch:0px;--tab:52px}body{font-size:17px}.nums,.cols{display:none}.sheet{background-size:25% 100%,100% var(--row)}
- .nb,.fx{display:none}.fbar a.lk{padding:0 16px}.fxt{padding-left:18px;font-size:16px;font-weight:650;letter-spacing:-.015em}
- .wfx{display:block;padding:11px 18px;min-height:64px;border-bottom:1px solid var(--line2);background:var(--gs);color:var(--gi);font-size:15.5px;line-height:1.35;font-weight:600}
- .tabs a{padding:0 16px;font-size:15px}.tabs .end{display:none}
- .hero .txt{padding:28px 18px 14px}.intro{padding:4px 18px 26px}.hero .lead{font-size:18px}.hero .go .btn{flex:1 1 100%}.facts{grid-template-columns:1fr 1fr}.facts div{padding:12px 18px}
+ :root{--rh:0px;--ch:0px}body{font-size:17px}.nums,.cols{display:none}.sheet{background-size:25% 100%,100% var(--row)}
+ .top{padding:2px 2px 2px 20px}.top nav{display:none}.top .logo{min-height:44px;padding:0}.top button{width:44px;height:44px}
+ .wfx{background:var(--gs);color:var(--gi);min-height:56px}.wfx b{width:56px}.wfx i{padding:0 10px;color:inherit}
+ .hero .txt{padding:84px 18px 14px}.intro{padding:4px 18px 26px}.hero .lead{font-size:18px}.hero .go .btn{flex:1 1 100%}.facts{grid-template-columns:1fr 1fr}.facts div{padding:12px 18px}
  .hero{min-height:0}.stage{container-type:inline-size;flex:none}.cam{font-size:calc(100cqw/43);height:26.5em;perspective:70em;perspective-origin:50% -4em}.plane{width:38em;margin-left:-19em;top:12em}.g3{font-size:1.4em}.g3 .hp{display:none}.g3 col:nth-child(1){width:16%!important}.g3 col:nth-child(2){width:17%!important}.g3 col:nth-child(3){width:10%!important}.g3 col:nth-child(4){width:18%!important}.g3 col:nth-child(6){width:14%!important}.g3 th{font-size:.76em}.g3 th,.g3 td{padding:0 .4em}.pdf{width:12.1em;height:12.4em;padding:.9em .9em}.pdf b i{display:none}.p1{left:.2em}.p2{left:12.95em}.p3{left:25.7em}.pdf small{display:none}
  .pad{padding:28px 18px}.qh,.q,.ans,.jt,.jv,.mac .m1,.mac .m2,.cmp{grid-column:1/13}.q button{padding:14px 18px;font-size:22px}.ans{overflow-x:auto}.ans .hp,.ans .t :is(th,td):nth-child(3){display:none}.ans .t{font-size:14px}.ans .t th,.ans .t td{padding:0 7px}.ans .t th{font-size:13px}.t th,.t td{padding:0 10px}.cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:100%}.cmp thead{display:none}.cmp td{padding:14px 18px 4px;box-shadow:inset 0 1px var(--line2);font-size:17px}.cmp td:last-child{padding:0 18px 16px;box-shadow:none}
- .jr{display:flex;flex-direction:column;align-items:stretch}.jv{order:-1;top:var(--fb);height:min(48svh,430px);border-bottom:1px solid var(--line2);z-index:8}.jt ol{padding:0}.jt li{min-height:56svh;padding:0 18px;justify-content:flex-start;padding-top:32px}.jt li:last-child{min-height:44svh}.ln .hp{display:none}.ln .t td{height:44px;font-size:13.5px;padding:0 5px}.ln .t th{padding:0 5px;font-size:12px}.ln .t .st{padding:0 5px}.pg{left:12%;width:76%;aspect-ratio:auto;top:5%;padding:16px 18px;font-size:14px}.pg b{font-size:18px}.pg dl{margin-top:8px;gap:3px 14px}.pg table{margin-top:8px}.pg td,.pg th{padding:4px}.win li{height:44px;font-size:15px}.win h4{height:44px;font-size:16px}.win .t td{height:40px;font-size:14px;padding:0 7px}.win .t th{padding:0 7px;font-size:12.5px}.rep{gap:10px;top:7%;left:5%;right:5%}.rep span{font-size:13.5px;padding:12px 10px}.sendto{left:5%;right:5%;bottom:6%;min-height:46px;font-size:15px}
+ .jr{display:flex;flex-direction:column;align-items:stretch}.jv{order:-1;top:0;height:min(56svh,490px);padding-top:64px;background:var(--head);border-bottom:1px solid var(--line2);z-index:8}.jt ol{padding:0}.jt li{min-height:56svh;padding:0 18px;justify-content:flex-start;padding-top:32px}.jt li:last-child{min-height:44svh}.ln .hp{display:none}.ln .t td{height:44px;font-size:13.5px;padding:0 5px}.ln .t th{padding:0 5px;font-size:12px}.ln .t .st{padding:0 5px}.pg{left:12%;width:76%;aspect-ratio:auto;top:5%;padding:16px 18px;font-size:14px}.pg b{font-size:18px}.pg dl{margin-top:8px;gap:3px 14px}.pg table{margin-top:8px}.pg td,.pg th{padding:4px}.win li{height:44px;font-size:15px}.win h4{height:44px;font-size:16px}.win .t td{height:40px;font-size:14px;padding:0 7px}.win .t th{padding:0 7px;font-size:12.5px}.rep{gap:10px;top:7%;left:5%;right:5%}.rep span{font-size:13.5px;padding:12px 10px}.sendto{left:5%;right:5%;bottom:6%;min-height:46px;font-size:15px}
  .sc{height:60svh}.slc{padding:0 14px 12px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.slc button{flex:none;min-height:44px}.cnt{padding:0 18px 12px}.tb .find{padding:0 18px}
  .kp{grid-template-columns:1fr 1fr}.kp div{padding:14px 18px;border-bottom:1px solid var(--line)}.kp b{font-size:34px}.fig{grid-column:1/13;padding:18px}.fig button{grid-template-columns:104px 1fr 34px;min-height:44px}
  .mac>div{padding:22px 18px}.mac .m2{min-height:0}.v{gap:12px;font-size:14.5px;flex-wrap:wrap}.v .ar{transform:rotate(90deg);margin:0 auto;flex:1 1 100%;height:18px}.v .sh{flex:1 1 100%}.v .cells{flex:1 1 100%}.v .cand{grid-template-columns:118px 1fr 34px;gap:10px}.v .mini{flex:1;width:auto}
@@ -197,12 +189,7 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
 <symbol id="i-ar" viewBox="0 0 34 18"><path d="M1 9h31M25 2l7 7-7 7"/></symbol>
 </svg>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="fbar">
-  <a class="nb" href="#overview" aria-label="Supply Chain Control, back to the top"><span id="nb" aria-hidden="true">A1</span></a>
-  <span class="fx" aria-hidden="true">fx</span><span class="fxt" id="fx" aria-hidden="true">Supply Chain Control System</span>
-  <button type="button" id="theme" aria-label="Switch between light and dark"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
-  <a class="lk" href="https://osamasunaallah.github.io/Portfolio/">All projects</a>
-</header>
+<header class="top"><a class="logo" href="#overview">Supply Chain Control</a><nav aria-label="Sections"><a href="#questions">Questions</a><a href="#line">One line</a><a href="#workbook">Workbook</a><a href="#macros">Macros</a><a href="#code">Code</a></nav><button type="button" id="theme" aria-label="Switch between light and dark"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button></header>
 <div class="cols" id="cols" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span></div>
 
 <main id="main">
@@ -212,7 +199,7 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
 
 <section id="overview" class="hero" aria-labelledby="h1">
   <div class="r">
-    <div class="c txt" data-sel data-fx="Built and maintained by Osama Sunaallah">
+    <div class="c txt" data-sel>
       <h1 id="h1">One workbook that runs purchasing, from request to invoice.</h1>
     </div>
     <div class="c intro">
@@ -236,7 +223,7 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
   <div class="r"><div class="c qh pad"><h2 id="h-q">Three questions, answered in seconds</h2><p class="lead" style="margin-top:18px">Purchasing lived in PDFs, emails and memory. With many projects running at once, nobody could answer these quickly.</p></div></div>
   <div class="r">
     <ul class="c q" id="qs"><li><button type="button" aria-pressed="true" data-q="0"><b>Has this been ordered?</b></button></li><li><button type="button" aria-pressed="false" data-q="1"><b>Has it arrived?</b></button></li><li><button type="button" aria-pressed="false" data-q="2"><b>Where is the invoice?</b></button></li></ul>
-    <div class="c ans" data-sel data-fx="Pick a question to search the sheet"><div class="find" aria-hidden="true"><svg class="ic"><use href="#i-s"/></svg><span style="color:var(--ink);font-size:18px"><span id="qt"></span><i class="car"></i></span></div>
+    <div class="c ans" data-sel><div class="find" aria-hidden="true"><svg class="ic"><use href="#i-s"/></svg><span style="color:var(--ink);font-size:18px"><span id="qt"></span><i class="car"></i></span></div>
       <table class="t" id="qa"><thead><tr><th>PR No.</th><th>Item</th><th class="n">Qty</th><th>PO No.</th><th class="n">Received</th><th class="hp">Invoice</th><th>Status</th></tr></thead><tbody></tbody></table>
       <p class="say" id="say" role="status"></p></div>
   </div>
@@ -250,7 +237,7 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
 
 <div class="gap" style="--n:4"></div>
 <section id="line" aria-labelledby="h-l">
-  <div class="r"><div class="c qh pad" data-sel data-fx="Data is entered once, then reused everywhere"><h2 id="h-l">One line, from request to closed order</h2><p class="lead" style="margin-top:18px">Each stage feeds the next automatically. Data is entered once, then reused everywhere it is needed.</p></div></div>
+  <div class="r"><div class="c qh pad" data-sel><h2 id="h-l">One line, from request to closed order</h2><p class="lead" style="margin-top:18px">Each stage feeds the next automatically. Data is entered once, then reused everywhere it is needed.</p></div></div>
   <div class="r jr">
     <div class="c jt"><ol id="steps">
       <li><h3>1. PR received</h3><p>Engineers raise purchase requests as PDFs in a shared folder.</p></li>
@@ -277,10 +264,10 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
 
 <div class="gap" style="--n:4"></div>
 <section id="workbook" aria-labelledby="h-w">
-  <div class="r"><div class="c qh pad" data-sel data-fx="Select a cell to read it here"><h2 id="h-w">Try the workbook</h2><p class="lead" style="margin-top:18px">A web recreation of the Dashboard, Supply Chain Master and PO Tracker. Search by job, PR, PO, item or supplier, the way it works in Excel. Every name, item and price is a placeholder.</p></div></div>
+  <div class="r"><div class="c qh pad" data-sel><h2 id="h-w">Try the workbook</h2><p class="lead" style="margin-top:18px">A web recreation of the Dashboard, Supply Chain Master and PO Tracker. Search by job, PR, PO, item or supplier, the way it works in Excel. Every name, item and price is a placeholder.</p></div></div>
   <div class="wb">
     <div class="wt" role="tablist" aria-label="Workbook sheets" id="wt"><button role="tab" type="button" id="wt-dash" aria-controls="s-dash" aria-selected="true">Dashboard</button><button role="tab" type="button" id="wt-scm" aria-controls="s-scm" aria-selected="false" tabindex="-1">Supply Chain Master</button><button role="tab" type="button" id="wt-po" aria-controls="s-po" aria-selected="false" tabindex="-1">PO Tracker</button></div>
-    <p class="wfx" id="wfx" aria-hidden="true">Tap a cell in a sheet to read it here.</p>
+    <div class="wfx" aria-hidden="true"><b id="nb">A1</b><i>fx</i><span id="fx">Select a cell to read it here</span></div>
     <div id="s-dash" role="tabpanel" aria-labelledby="wt-dash" class="dash"></div>
     <div id="s-scm" role="tabpanel" aria-labelledby="wt-scm" hidden></div>
     <div id="s-po" role="tabpanel" aria-labelledby="wt-po" hidden></div>
@@ -290,17 +277,17 @@ h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
 <div class="gap" style="--n:4"></div>
 <section id="macros" aria-labelledby="h-m">
   <div class="r"><div class="c qh pad"><h2 id="h-m">Six macros that replace manual work</h2><p class="lead" style="margin-top:18px">Buttons on each sheet run VBA macros I wrote. Each one takes over a repetitive task.</p></div></div>
-  <div class="mac" data-sel data-fx="modImport, 1,300 lines"><div class="m1"><h3>PDF import</h3><p>Extracts text from PR and PO PDFs, parses headers and item tables, assigns lines to jobs and flags revised documents.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="sh"><u class="hl" style="--i:0">PR-019, Job 104</u><u class="hl" style="--i:1">Item 14, 20 Nos</u><u class="hl" style="--i:2">Item 15, 10 Mtr</u></div><svg class="ic ar"><use href="#i-ar"/></svg><div class="cells"><div class="ap" style="--i:2"><span>PR-019</span><span>Item 14</span><span>20</span><span>Job 104</span></div><div class="ap" style="--i:4"><span>PR-019</span><span>Item 15</span><span>10</span><span>Job 104</span></div></div></div></div></div>
-  <div class="mac" data-sel data-fx="modLinkLines, 684 lines"><div class="m1"><h3>Invoice linking</h3><p>Finds the right invoice PDF in each supplier's folder, scores possible matches, and turns the invoice number into a link.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="stack2"><div class="cand w" style="--i:0"><span>INV-5031.pdf</span><i style="width:96%"></i><span>96</span></div><div class="cand" style="--i:1"><span>INV-5013.pdf</span><i style="width:41%"></i><span>41</span></div><div class="cand" style="--i:2"><span>INV-5301.pdf</span><i style="width:28%"></i><span>28</span></div></div></div></div></div>
-  <div class="mac" data-sel data-fx="modPOSync, 639 lines"><div class="m1"><h3>Receipt sync</h3><p>Matches PO lines to PR lines by item codes, sizes and words, then pushes received quantities and prices back to the master.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="cells" style="flex:1 1 100%"><div class="ap" style="--i:0"><span>PO line: <i class="tok" style="font-style:normal">ITEM-14</i><i class="tok" style="font-style:normal">BLACK</i><i class="tok" style="font-style:normal">25MM</i> 20 received</span></div><div class="ap" style="--i:3"><span>PR line: <i class="tok" style="font-style:normal">Item 14</i>, <i class="tok" style="font-style:normal">25 mm</i>, <i class="tok" style="font-style:normal">black</i> 20 received</span></div></div></div></div></div>
-  <div class="mac" data-sel data-fx="modPdfPages, 196 lines"><div class="m1"><h3>Emailed PDF reports</h3><p>Builds paginated daily status, open PO and invoice pending reports, and opens them ready to send in Outlook.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="mini ap" style="--i:0">Daily status<i></i><i></i><i></i><i></i></div><div class="mini ap" style="--i:1">Open POs<i></i><i></i><i></i><i></i></div><div class="mini ap" style="--i:2">Invoices pending<i></i><i></i><i></i></div><svg class="ic ar"><use href="#i-ar"/></svg><svg class="ic ap" style="--i:4;width:64px;height:64px;color:var(--g);stroke-width:1.3"><use href="#i-m"/></svg></div></div></div>
-  <div class="mac" data-sel data-fx="modSearch, 234 lines"><div class="m1"><h3>Instant search</h3><p>A search bar on each sheet filters by job, PR, PO, item or person, and understands short and full job number formats.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="cells" style="flex:0 1 190px"><div><span style="font-weight:650">104<i class="car" style="height:17px;vertical-align:-3px"></i></span></div></div><svg class="ic ar"><use href="#i-ar"/></svg><div class="cells"><div class="ap" style="--i:1"><span class="hl" style="--i:2">Job 104</span><span>PR-019</span><span>Item 14</span></div><div class="ap" style="--i:2"><span class="hl" style="--i:3">Job 104</span><span>PR-011</span><span>Item 37</span></div></div></div></div></div>
-  <div class="mac" data-sel data-fx="Module1, 1,263 lines"><div class="m1"><h3>Auto-archive and backups</h3><p>Moves fully received PRs to Closed PR, and saves a timestamped backup before every structural change.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="cells"><div><span>PR-016</span><span><i class="st RECEIVED" style="font-style:normal">RECEIVED</i></span></div></div><svg class="ic ar"><use href="#i-ar"/></svg><div class="stack2"><div class="cand ap" style="--i:2;grid-template-columns:1fr auto"><span>Closed PR</span><b>PR-016</b></div><div class="cand ap" style="--i:4;grid-template-columns:1fr auto"><span>Backup saved</span><b>25-Oct 08:15</b></div></div></div></div></div>
+  <div class="mac" data-sel><div class="m1"><h3>PDF import</h3><p>Extracts text from PR and PO PDFs, parses headers and item tables, assigns lines to jobs and flags revised documents.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="sh"><u class="hl" style="--i:0">PR-019, Job 104</u><u class="hl" style="--i:1">Item 14, 20 Nos</u><u class="hl" style="--i:2">Item 15, 10 Mtr</u></div><svg class="ic ar"><use href="#i-ar"/></svg><div class="cells"><div class="ap" style="--i:2"><span>PR-019</span><span>Item 14</span><span>20</span><span>Job 104</span></div><div class="ap" style="--i:4"><span>PR-019</span><span>Item 15</span><span>10</span><span>Job 104</span></div></div></div></div></div>
+  <div class="mac" data-sel><div class="m1"><h3>Invoice linking</h3><p>Finds the right invoice PDF in each supplier's folder, scores possible matches, and turns the invoice number into a link.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="stack2"><div class="cand w" style="--i:0"><span>INV-5031.pdf</span><i style="width:96%"></i><span>96</span></div><div class="cand" style="--i:1"><span>INV-5013.pdf</span><i style="width:41%"></i><span>41</span></div><div class="cand" style="--i:2"><span>INV-5301.pdf</span><i style="width:28%"></i><span>28</span></div></div></div></div></div>
+  <div class="mac" data-sel><div class="m1"><h3>Receipt sync</h3><p>Matches PO lines to PR lines by item codes, sizes and words, then pushes received quantities and prices back to the master.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="cells" style="flex:1 1 100%"><div class="ap" style="--i:0"><span>PO line: <i class="tok" style="font-style:normal">ITEM-14</i><i class="tok" style="font-style:normal">BLACK</i><i class="tok" style="font-style:normal">25MM</i> 20 received</span></div><div class="ap" style="--i:3"><span>PR line: <i class="tok" style="font-style:normal">Item 14</i>, <i class="tok" style="font-style:normal">25 mm</i>, <i class="tok" style="font-style:normal">black</i> 20 received</span></div></div></div></div></div>
+  <div class="mac" data-sel><div class="m1"><h3>Emailed PDF reports</h3><p>Builds paginated daily status, open PO and invoice pending reports, and opens them ready to send in Outlook.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="mini ap" style="--i:0">Daily status<i></i><i></i><i></i><i></i></div><div class="mini ap" style="--i:1">Open POs<i></i><i></i><i></i><i></i></div><div class="mini ap" style="--i:2">Invoices pending<i></i><i></i><i></i></div><svg class="ic ar"><use href="#i-ar"/></svg><svg class="ic ap" style="--i:4;width:64px;height:64px;color:var(--g);stroke-width:1.3"><use href="#i-m"/></svg></div></div></div>
+  <div class="mac" data-sel><div class="m1"><h3>Instant search</h3><p>A search bar on each sheet filters by job, PR, PO, item or person, and understands short and full job number formats.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="cells" style="flex:0 1 190px"><div><span style="font-weight:650">104<i class="car" style="height:17px;vertical-align:-3px"></i></span></div></div><svg class="ic ar"><use href="#i-ar"/></svg><div class="cells"><div class="ap" style="--i:1"><span class="hl" style="--i:2">Job 104</span><span>PR-019</span><span>Item 14</span></div><div class="ap" style="--i:2"><span class="hl" style="--i:3">Job 104</span><span>PR-011</span><span>Item 37</span></div></div></div></div></div>
+  <div class="mac" data-sel><div class="m1"><h3>Auto-archive and backups</h3><p>Moves fully received PRs to Closed PR, and saves a timestamped backup before every structural change.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="cells"><div><span>PR-016</span><span><i class="st RECEIVED" style="font-style:normal">RECEIVED</i></span></div></div><svg class="ic ar"><use href="#i-ar"/></svg><div class="stack2"><div class="cand ap" style="--i:2;grid-template-columns:1fr auto"><span>Closed PR</span><b>PR-016</b></div><div class="cand ap" style="--i:4;grid-template-columns:1fr auto"><span>Backup saved</span><b>25-Oct 08:15</b></div></div></div></div></div>
 </section>
 
 <div class="gap" style="--n:4"></div>
 <section id="code" aria-labelledby="h-c">
-  <div class="r"><div class="c qh pad" data-sel data-fx="16 modules, 6,000+ lines of VBA"><h2 id="h-c">Clean, modular VBA</h2><p class="lead" style="margin-top:18px">The logic is split into focused modules: import, sync, linking, reporting, layout and search. Each one finds columns by header name, so the sheets can change without breaking anything.</p></div></div>
+  <div class="r"><div class="c qh pad" data-sel><h2 id="h-c">Clean, modular VBA</h2><p class="lead" style="margin-top:18px">The logic is split into focused modules: import, sync, linking, reporting, layout and search. Each one finds columns by header name, so the sheets can change without breaking anything.</p></div></div>
   <div class="r" style="border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)"><pre class="code" tabindex="0" role="region" aria-label="VBA example"><span class="cm">' Simplified: find a column by its header, not a fixed letter</span>
 <span class="k">Function</span> ColOf(ws <span class="k">As</span> Worksheet, header <span class="k">As String</span>) <span class="k">As Long</span>
     <span class="k">Dim</span> c <span class="k">As</span> Range
@@ -321,12 +308,12 @@ status = IIf(recv >= qty, <span class="s">"RECEIVED"</span>, _
   <div class="r"><div class="c qh pad"><h2 id="h-s">What this project shows</h2></div></div>
   <div class="r"><ul class="sk"><li>Procurement process design</li><li>Purchase requisition and PO control</li><li>Material requirements planning</li><li>VBA automation</li><li>PDF data extraction</li><li>Fuzzy matching and data cleansing</li><li>Dashboard design</li><li>Excel dynamic arrays</li><li>Reporting automation</li><li>Process improvement</li><li>Stakeholder reporting</li><li aria-hidden="true"></li></ul></div>
   <div class="gap" style="--n:3"></div>
-  <div class="r"><div class="c end2" data-sel data-fx="Osama Sunaallah"><p>Osama Sunaallah<br><span>Industrial Engineer, Supply Chain and Planning</span></p><a class="btn" href="https://www.linkedin.com/in/osamasunaallah" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn b2" href="https://osamasunaallah.github.io/Portfolio/">See my other projects</a></div>
-  <footer class="c foot">This page is a portfolio recreation. Company names, suppliers, people, items, job numbers and prices are replaced with placeholders such as Item 1, PR-001 and Supplier A. &copy; 2026 Osama Sunaallah</footer></div>
+  <div class="r"><div class="c end2" data-sel><p>Osama Sunaallah<br><span>Industrial Engineer, Supply Chain and Planning</span></p><a class="btn" href="https://www.linkedin.com/in/osamasunaallah" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+  <footer class="c foot">This page is a portfolio recreation. Company names, suppliers, people, items, job numbers and prices are replaced with placeholders such as Item 1, PR-001 and Supplier A. &copy; 2026 <a href="https://osamasunaallah.github.io/Portfolio/">Osama Sunaallah</a></footer></div>
 </section>
 </div>
 </main>
-<nav class="tabs" id="tabs" aria-label="Sections"><a href="#overview">Overview</a><a href="#questions">Questions</a><a href="#line">One line</a><a href="#workbook">Workbook</a><a href="#macros">Macros</a><a href="#code">Code</a><a class="end" href="https://www.linkedin.com/in/osamasunaallah" target="_blank" rel="noopener">LinkedIn</a></nav>
+
 <script>
 (() => {
 const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
@@ -340,31 +327,29 @@ const icon = () => $("theme").innerHTML = `<svg class="ic" aria-hidden="true"><u
 icon();
 $("theme").onclick = () => { const f = () => { root.dataset.theme = dark() ? "light" : "dark"; try { localStorage.setItem("scc-theme", root.dataset.theme); } catch (e) {} icon(); }; document.startViewTransition && !calm.matches ? document.startViewTransition(f) : f(); };
 
-/* ---------- the sheet: row numbers, the selection frame, formula bar and tabs ---------- */
-const sheet = $("sheet"), sel = $("sel"), R = 28, targets = $$("[data-sel]"), cols = $$("#cols span"), secs = $$("section[id]"), tabs = $$("#tabs a[href^='#']");
-let spots = [], cur = -1, demoFx = "";
+/* ---------- the sheet: row numbers, the selection frame and the header's current section ---------- */
+const sheet = $("sheet"), sel = $("sel"), R = 28, targets = $$("[data-sel]"), cols = $$("#cols span"), secs = $$("section[id]"), tabs = $$(".top nav a");
+let spots = [], cur = -1;
 function measure() {
   $$(".r, .mac").forEach(e => { e.style.minHeight = ""; });
   if (!small.matches) { const hs = $$(".r:not(.jr), .mac").map(e => [e, e.offsetHeight]); hs.forEach(([e, h]) => e.style.minHeight = Math.ceil(h / R) * R + "px"); }
   $("stage").style.setProperty("--fit", small.matches ? "99px" : $("stage").clientHeight / 25.6 + "px");
   const H = sheet.offsetHeight, n = Math.ceil(H / R); if ($("ntxt").dataset.n !== String(n)) { $("ntxt").dataset.n = n; $("ntxt").textContent = Array.from({length: n}, (_, i) => i + 1).join("\n"); }
-  const o = sheet.getBoundingClientRect(); spots = targets.map(t => { const r = t.getBoundingClientRect(); return {x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height, fx: t.dataset.fx}; });
+  const o = sheet.getBoundingClientRect(); spots = targets.map(t => { const r = t.getBoundingClientRect(); return {x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height}; });
   cur = -1; follow();
 }
-function bar(name, text) { $("nb").textContent = name; $("fx").textContent = small.matches ? "Supply Chain Control" : text; if (demoFx) $("wfx").textContent = text; }
+const bar = (name, text) => { $("nb").textContent = name; $("fx").textContent = text; };   // the formula bar over the sheets
 function place(i) {
   if (i === cur || !spots[i]) return; cur = i; const s = spots[i], W = sheet.offsetWidth / 12, w = Math.min(s.w, sheet.offsetWidth - s.x - 5), a = Math.round(s.x / W), b = Math.round((s.x + s.w) / W);
   sel.style.cssText = `width:${w}px;height:${s.h + 1}px;transform:translate(${s.x}px,${s.y}px)`;
   $("nband").style.cssText = `height:${s.h}px;transform:translateY(${s.y}px)`;
   cols.forEach((c, k) => c.classList.toggle("on", k >= a && k < b));
-  if (!demoFx) bar(small.matches ? "fx" : "ABCDEFGHIJKL"[Math.min(11, a)] + (Math.round(s.y / R) + 1), s.fx);
 }
 function follow() {
   const y = scrollY + innerHeight * .45 - sheet.offsetTop; let best = 0, d = 1e9;
   spots.forEach((s, i) => { const k = y < s.y ? s.y - y : y > s.y + s.h ? y - s.y - s.h : 0; if (k < d) { d = k; best = i; } }); place(best);
   let on = secs[0].id; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .5) on = s.id; });
-  tabs.forEach(t => { const v = t.getAttribute("href") === "#" + on; if (v !== t.hasAttribute("aria-current")) { v ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"); if (v && small.matches) t.parentElement.scrollTo({left: t.offsetLeft - 80, behavior: "smooth"}); } });
-  if (on !== "workbook" && demoFx) { demoFx = ""; cur = -1; place(best); }
+  tabs.forEach(t => { const v = t.getAttribute("href") === "#" + on; if (v !== t.hasAttribute("aria-current")) { v ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"); } });
 }
 let tick = 0; addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; follow(); }); }, {passive: true});
 let mt; new ResizeObserver(() => { clearTimeout(mt); mt = setTimeout(measure, 80); }).observe(sheet);
@@ -458,7 +443,7 @@ Object.entries(SH).forEach(([k, S]) => {
     `<div class="sc" tabindex="-1" id="c-${k}"><table class="t"><thead><tr>${S.cols.map(c => `<th scope="col" class="${/\bn\b/.test(c[2] || "") ? "n" : ""}">${c[0]}</th>`).join("")}</tr></thead><tbody></tbody></table></div>`;
   let t; $("q-" + k).addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => list(k), 110); });
   $("f-" + k).addEventListener("click", e => { const b = e.target.closest("button"); if (b) { setF(k, b.dataset.v); list(k); } });
-  const tb = $("c-" + k).querySelector("tbody"), say = td => { const l = S.rows[td.parentElement.dataset.i]; if (!l) return; const c = S.cols[td.cellIndex], f = S.say[c[1]]; demoFx = 1; bar(small.matches ? "fx" : "ABCDEFGHIJKLMN"[td.cellIndex] + (td.parentElement.rowIndex + 1), `${l[S.key]}, ${l.item}. ${f ? f(l) : c[0] + ": " + (show(l[c[1]]) || "empty")}`); $$('[tabindex="0"]', tb).forEach(x => x.tabIndex = -1); td.tabIndex = 0; };
+  const tb = $("c-" + k).querySelector("tbody"), say = td => { const l = S.rows[td.parentElement.dataset.i]; if (!l) return; const c = S.cols[td.cellIndex], f = S.say[c[1]]; bar("ABCDEFGHIJKLMN"[td.cellIndex] + (td.parentElement.rowIndex + 1), `${l[S.key]}, ${l.item}. ${f ? f(l) : c[0] + ": " + (show(l[c[1]]) || "empty")}`); $$('[tabindex="0"]', tb).forEach(x => x.tabIndex = -1); td.tabIndex = 0; };
   tb.addEventListener("focusin", e => { const td = e.target.closest("td"); if (td) say(td); });
   tb.addEventListener("click", e => { const td = e.target.closest("td"); if (td) td.focus({preventScroll: true}); });
   tb.addEventListener("keydown", e => {               // arrow keys walk through the cells, as in Excel
@@ -475,7 +460,7 @@ function list(k) {
   const g = new Set(S.rows.map(l => l[S.key])).size; $("n-" + k).textContent = `${g} ${S.word}${g === 1 ? "" : "s"}, ${S.rows.length} line${S.rows.length === 1 ? "" : "s"}`; $("c-" + k).scrollTop = 0;
 }
 const wt = $$("#wt button");
-function openSheet(k, focus) { wt.forEach(b => { const on = b.id === "wt-" + k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); $(b.getAttribute("aria-controls")).hidden = !on; }); demoFx = ""; }
+function openSheet(k, focus) { wt.forEach(b => { const on = b.id === "wt-" + k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); $(b.getAttribute("aria-controls")).hidden = !on; }); bar("A1", "Select a cell to read it here"); }
 $("wt").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openSheet(b.id.slice(3)); });
 $("wt").addEventListener("keydown", e => { const i = wt.indexOf(document.activeElement), d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d && i >= 0) { e.preventDefault(); openSheet(wt[(i + d + wt.length) % wt.length].id.slice(3), true); } });
 
