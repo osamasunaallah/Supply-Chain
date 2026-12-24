@@ -4,688 +4,495 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply Chain Control System | Osama Sunaallah</title>
-<meta name="description" content="An Excel + VBA procurement control system: purchase requests, purchase orders, invoices and live dashboards in one workbook. Portfolio case study with anonymized demo data.">
+<meta name="description" content="An Excel and VBA workbook that runs purchasing: purchase requests, purchase orders, invoices and live dashboards in one place. Case study by Osama Sunaallah, with placeholder data.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Supply Chain Control System | Osama Sunaallah">
-<meta property="og:description" content="Excel + VBA procurement control system: PR and PO tracking, invoice linking and automated reports. Portfolio case study.">
-<meta property="og:image" content="https://osamasunaallah.github.io/Supply-Chain/thumbnail.png?v=3">
+<meta property="og:description" content="One Excel and VBA workbook that runs purchasing, from request to invoice. Try the live version.">
+<meta property="og:image" content="https://osamasunaallah.github.io/Supply-Chain/thumbnail.png?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://osamasunaallah.github.io/Supply-Chain/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#107c41">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- 26.11.2026 (Osama: heroes too slow to appear): font stylesheets load in the background so the first paint never waits for them -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@300;400;500;600;700;800&display=swap"></noscript>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script>document.documentElement.classList.add("js")</script>
+<script>try{const t=localStorage.getItem("scc-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the font loads in the background, so the first screen never waits for it -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@95..110,400..700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@95..110,400..700&display=swap"></noscript>
 <style>
-:root{
-  --bg:#F6F7F6; --bg-2:#ECEFEC; --card:#FFFFFF; --fg:#16211A; --fg-soft:#34423A; --muted:#5E6B63;
-  --border:#D9DED9; --primary:#1D6F42; --primary-2:#1D6F42; --on-primary:#FFFFFF;
-  --accent:#FFD43B; --accent-ink:#1D6F42; --on-accent:#16211A; --accent-soft:#FFF4C2; --ok:#047857; --ok-soft:#D1FAE5; --warn:#B45309; --warn-soft:#FEF3C7;
-  --bad:#B91C1C; --bad-soft:#FEE2E2; --info:#1D6F42; --info-soft:#E2F0E7; --grey-soft:#E2E8F0;
-  --shadow:0 1px 2px rgba(22,33,26,.06),0 8px 24px rgba(22,33,26,.06);
-  --shadow-lg:0 2px 4px rgba(22,33,26,.06),0 24px 48px rgba(22,33,26,.12);
-  --shadow-cta:0 10px 24px -8px rgba(214,170,0,.55);
-  --radius:14px; --ease:cubic-bezier(.22,1,.36,1);
-  --grid-line:transparent;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#101411; --bg-2:#151A16; --card:#1A201C; --fg:#E9EFEA; --fg-soft:#C6D0C9; --muted:#95A39A;
-    --border:#2A332D; --primary:#4CC38A; --primary-2:#4CC38A; --on-primary:#101411;
-    --accent:#FFD43B; --accent-ink:#4CC38A; --on-accent:#101411; --accent-soft:#3A330E; --ok:#34D399; --ok-soft:#0E3328; --warn:#FBBF24; --warn-soft:#3A2A0C;
-    --bad:#F87171; --bad-soft:#3B1418; --info:#4CC38A; --info-soft:#173324; --grey-soft:#1E2A47;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --shadow-lg:0 24px 48px rgba(0,0,0,.4);
-    --shadow-cta:0 10px 26px -8px rgba(255,212,59,.45);
-    --grid-line:transparent;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#101411; --bg-2:#151A16; --card:#1A201C; --fg:#E9EFEA; --fg-soft:#C6D0C9; --muted:#95A39A;
-  --border:#2A332D; --primary:#4CC38A; --primary-2:#4CC38A; --on-primary:#101411;
-  --accent:#FFD43B; --accent-ink:#4CC38A; --on-accent:#101411; --accent-soft:#3A330E; --ok:#34D399; --ok-soft:#0E3328; --warn:#FBBF24; --warn-soft:#3A2A0C;
-  --bad:#F87171; --bad-soft:#3B1418; --info:#4CC38A; --info-soft:#173324; --grey-soft:#1E2A47;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --shadow-lg:0 24px 48px rgba(0,0,0,.4);
-  --shadow-cta:0 10px 26px -8px rgba(255,212,59,.45);
-  --grid-line:transparent;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Fira Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .4s var(--ease),color .4s var(--ease)}
-a{color:var(--primary)}
-code,.mono{font-family:"Fira Code",ui-monospace,monospace}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-:focus-visible{outline:3px solid var(--primary-2);outline-offset:2px;border-radius:6px}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--card);padding:8px 12px;z-index:99}
+/* The page is a workbook. Colours are Excel's own: the green selection frame and the Good / Bad / Neutral cell styles */
+:root{--bg:#fff;--line:#e3e6e4;--line2:#c9cfcb;--head:#f3f5f4;--headink:#5b645e;--ink:#141916;--mut:#525c56;--g:#107c41;--gi:#0c6b37;--gs:#e5f2ea;--btn:#107c41;--btnh:#0c6334;
+  --ok:#c6efce;--oki:#005a00;--bad:#ffc7ce;--badi:#9c0006;--mid:#ffeb9c;--midi:#7a4600;--inf:#d9e8f6;--infi:#1b4a75;--paper:#fff;--pline:#d8dcda;--sh:20,40,28;
+  --rh:46px;--row:28px;--fb:46px;--ch:24px;--tab:42px;--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.65,0,.2,1);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131614;--line:#262b28;--line2:#3d4540;--head:#1b1f1c;--headink:#98a39c;--ink:#eef2ef;--mut:#a7b1ab;--g:#4cc38a;--gi:#6fd6a3;--gs:#173425;--btn:#17804a;--btnh:#1b9155;
+  --ok:#17452b;--oki:#a5ebbf;--bad:#51202a;--badi:#ffc2c8;--mid:#493c12;--midi:#ffe08a;--inf:#1c3850;--infi:#b5d8f7;--paper:#f7f8f7;--pline:#d8dcda;--sh:0,0,0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#131614;--line:#262b28;--line2:#3d4540;--head:#1b1f1c;--headink:#98a39c;--ink:#eef2ef;--mut:#a7b1ab;--g:#4cc38a;--gi:#6fd6a3;--gs:#173425;--btn:#17804a;--btnh:#1b9155;
+  --ok:#17452b;--oki:#a5ebbf;--bad:#51202a;--badi:#ffc2c8;--mid:#493c12;--midi:#ffe08a;--inf:#1c3850;--infi:#b5d8f7;--paper:#f7f8f7;--pline:#d8dcda;--sh:0,0,0;color-scheme:dark}
+@font-face{font-family:"Archivo Fallback";src:local("Arial");size-adjust:99%;ascent-override:89%;descent-override:21%}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--fb) + var(--ch) + 28px);-webkit-text-size-adjust:100%;scrollbar-color:var(--line2) var(--head)}
+body{background:var(--bg);color:var(--ink);font:400 17px/28px Archivo,"Archivo Fallback",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--g);color:var(--bg)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:1px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:8px;top:-60px;z-index:60;background:var(--btn);color:#fff;padding:8px 16px}.skip:focus{top:6px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* nav */
-header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
-header.nav.scrolled{border-color:var(--border)}
-.nav-in{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
-.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--primary);display:grid;place-items:center;color:var(--on-primary)}
-.nav-links{display:flex;gap:4px;margin-left:auto}
-.nav-links a{color:var(--fg-soft);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px;transition:background .2s,color .2s}
-.nav-links a:hover,.nav-links a.active{background:var(--bg-2);color:var(--primary)}
-.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ease),border-color .2s}
-.icon-btn:hover{transform:translateY(-1px);border-color:var(--primary-2)}
-.icon-btn svg{width:18px;height:18px}
-@media (max-width:860px){.nav-links{display:none}.nav-in>.icon-btn{margin-left:auto}}
+/* formula bar, column letters, sheet tabs: the site's navigation */
+.fbar{position:sticky;top:0;z-index:30;height:var(--fb);display:flex;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line2);font-size:14.5px;line-height:1.2}
+.fbar>*{display:flex;align-items:center}
+.nb{width:96px;justify-content:center;border-right:1px solid var(--line2);text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx{padding:0 12px 0 14px;font:italic 600 16px/1 Georgia,serif;color:var(--mut)}
+.fxt{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block!important;align-self:center;line-height:var(--fb)}
+.fbar a.lk,.fbar button{padding:0 16px;border:0;border-left:1px solid var(--line);background:none;text-decoration:none;font-weight:600;white-space:nowrap;transition:background-color .15s,color .15s}
+.cols{position:sticky;top:var(--fb);z-index:29;height:var(--ch);padding-left:var(--rh);display:grid;grid-template-columns:repeat(12,1fr);background:var(--head);border-bottom:1px solid var(--line2);font-size:12px;line-height:var(--ch);text-align:center;color:var(--headink)}
+.cols span{border-left:1px solid var(--line2);transition:background-color .25s,color .25s}.cols span.on{background:var(--gs);color:var(--gi);font-weight:700;box-shadow:inset 0 -2px var(--g)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--tab);display:flex;align-items:stretch;padding-left:var(--rh);background:var(--head);border-top:1px solid var(--line2);font-size:14px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{display:flex;align-items:center;padding:0 18px;text-decoration:none;color:var(--mut);white-space:nowrap;border-right:1px solid var(--line2);transition:background-color .15s,color .15s}
+.tabs a[aria-current]{background:var(--bg);color:var(--gi);font-weight:700;box-shadow:inset 0 -3px var(--g)}
+.tabs .end{margin-left:auto;border-right:0;border-left:1px solid var(--line2);color:var(--ink);font-weight:600}
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 56px}
-.hero::before{display:none;content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-@media (max-width:960px){.hero-grid{grid-template-columns:1fr}}
-.eyebrow{display:inline-block;font:500 15px/1.4 "Fira Sans",sans-serif;color:var(--primary)}
-.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.035em;margin:18px 0 18px;font-weight:800}
-h1 .hl{color:var(--accent-ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.12em;text-underline-offset:.1em;text-decoration-skip-ink:none}
-.lead{font-size:18px;color:var(--fg-soft);max-width:560px;margin:0 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:11px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s,background .2s}
-.btn svg{width:18px;height:18px}
-.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-cta)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(214,170,0,.7)}
-.btn-ghost{background:var(--card);color:var(--fg);border-color:var(--border)}
-.btn-ghost:hover{transform:translateY(-2px);border-color:var(--primary-2)}
-.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:14px}
-.meta span{display:inline-flex;align-items:center;gap:6px}.meta svg{width:16px;height:16px;color:var(--primary)}
+/* the sheet */
+main{position:relative;padding-bottom:var(--tab)}
+.nums{position:absolute;left:0;top:0;bottom:0;width:var(--rh);overflow:hidden;background:var(--head);border-right:1px solid var(--line2);color:var(--headink);font-size:12px;line-height:var(--row);text-align:center;white-space:pre;font-variant-numeric:tabular-nums}
+.nums i{position:absolute;left:0;right:0;top:0;height:0;background:var(--gs);box-shadow:inset -2px 0 var(--g);mix-blend-mode:multiply;transition:transform .45s var(--eio),height .45s var(--eio)}
+:root[data-theme=dark] .nums i{mix-blend-mode:screen}
+.sheet{margin-left:var(--rh);position:relative;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/calc(100%/12) 100%,linear-gradient(to bottom,var(--line) 1px,transparent 1px) 0 0/100% var(--row)}
+.r{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.c{background:var(--bg);box-shadow:inset 1px 0 var(--line),inset 0 1px var(--line);padding:0 calc(100%*0) 0 0}
+.gap{height:calc(var(--row)*var(--n,3))}
+section{position:relative;scroll-margin-top:calc(var(--fb) + var(--ch))}
+#sel{position:absolute;left:0;top:0;width:0;height:0;border:2px solid var(--g);pointer-events:none;z-index:6;transition:transform .5s var(--eio),width .5s var(--eio),height .5s var(--eio),opacity .2s}
+#sel::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;background:var(--g);border:1.5px solid var(--bg)}
+h1,h2,h3{font-weight:680;font-stretch:104%;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(40px,min(5.35vw,8.6vh),92px);line-height:.98;letter-spacing:-.042em}
+h2{font-size:clamp(34px,4.1vw,62px);line-height:1.02;letter-spacing:-.038em}
+h3{font-size:21px;line-height:28px;letter-spacing:-.015em}
+.lead{color:var(--mut);max-width:60ch;text-wrap:pretty}
+.pad{padding:var(--row) 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:2px solid var(--btn);background:var(--btn);color:#fff;font-weight:650;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s,transform .16s var(--eo)}
+.btn.b2{background:var(--bg);color:var(--ink);border-color:var(--line2)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.62;cursor:progress}
+.st{display:inline-block;padding:0 9px;font-size:.86em;font-weight:650;white-space:nowrap;letter-spacing:.005em}
+.st.RECEIVED{background:var(--ok);color:var(--oki)}.st.PARTIAL{background:var(--mid);color:var(--midi)}.st.NOT{background:var(--bad);color:var(--badi)}.st.ORDERED,.st.OPEN{background:var(--inf);color:var(--infi)}
+@media (hover:hover) and (pointer:fine){.fbar a.lk:hover,.fbar button:hover,.tabs a:hover{background:var(--gs);color:var(--gi)}.btn:hover:not(:disabled){background:var(--btnh);border-color:var(--btnh)}.btn.b2:hover{background:var(--gs);border-color:var(--g);color:var(--gi)}.q button:hover b{color:var(--gi)}.dash button:hover .bt{text-decoration:underline;text-underline-offset:3px}.slc button:hover{border-color:var(--g)}}
 
-/* hero visual */
-.stack{position:relative;height:420px;perspective:1400px}
-.pane{position:absolute;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden}
-.pane .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border);font:600 12px "Fira Code",monospace;color:var(--on-primary);background:var(--primary)}
-.pane .bar i{width:9px;height:9px;border-radius:50%;background:var(--grey-soft);display:inline-block}
-.pane.p1{inset:0 60px 90px 0;transform:rotateY(-8deg) rotateX(4deg);animation:rise 1s var(--ease) both}
-.pane.p2{right:0;bottom:0;width:58%;transform:rotateY(-8deg) rotateX(4deg) translateZ(60px);animation:rise 1s .18s var(--ease) both}
-@keyframes rise{from{opacity:0;transform:rotateY(-8deg) rotateX(4deg) translateY(40px)}}
-.mini-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
-.mini-kpi{background:var(--bg-2);border-radius:10px;padding:10px 12px}
-.mini-kpi b{display:block;font:600 22px "Fira Code",monospace;color:var(--fg)}
-.mini-kpi small{color:var(--muted);font-size:12px}
-.mini-bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding:4px 14px 14px}
-.mini-bars span{flex:1;border-radius:6px 6px 2px 2px;background:var(--primary);transform-origin:bottom;animation:grow 1.2s var(--ease) both}
-.mini-bars span:nth-child(3n){background:var(--accent)}
-@keyframes grow{from{transform:scaleY(0)}}
-.mini-rows{padding:8px 12px 12px}
-.mini-row{display:flex;justify-content:space-between;align-items:center;font:13px "Fira Code",monospace;padding:8px 6px;border-bottom:1px dashed var(--border);opacity:0;animation:slidein .6s var(--ease) forwards}
-.mini-row:last-child{border:0}
-@keyframes slidein{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
-@media (max-width:960px){.stack{height:380px;margin-top:8px}}
-@media (max-width:520px){.pane.p1{inset:0 0 110px 0}.pane.p2{width:80%}}
+/* overview */
+.hero{display:flex;flex-direction:column;min-height:calc(100svh - var(--fb) - var(--ch) - var(--tab))}
+.hero .txt{grid-column:1/13;padding:clamp(20px,4.2vh,44px) 28px clamp(14px,2.4vh,26px)}
+.intro{grid-column:1/8;padding:16px 28px 22px}.hero .lead{font-size:18.5px;line-height:27px}
+.hero .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.facts{grid-column:8/13;display:grid;grid-template-columns:1fr 1fr;margin:0}.facts div{display:flex;flex-direction:column;justify-content:center;padding:6px 28px;box-shadow:inset 1px 0 var(--line),inset 0 1px var(--line)}.facts dt{order:2;color:var(--mut);font-size:15px;line-height:20px}.facts dd{font-size:34px;line-height:38px;font-weight:680;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+/* the 3D sheet: three documents become one row */
+.stage{container-type:inline-size;flex:1 1 0px;min-height:300px;position:relative;overflow:clip;overflow-clip-margin:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:linear-gradient(var(--head),var(--bg) 70%)}
+.cam{font-size:min(100cqw/92,var(--fit,99px));height:25.6em;perspective:82em;perspective-origin:50% -6em}
+.plane{position:absolute;left:50%;top:12.6em;width:80em;margin-left:-40em;transform:rotateX(52deg);transform-origin:50% 0;transform-style:preserve-3d}
+.g3{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.34em;line-height:1;background:var(--bg);box-shadow:0 0 0 1px var(--line2)}
+.g3 th,.g3 td{height:2.15em;padding:0 .6em;text-align:left;border:1px solid var(--line2);white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}.g3 th{background:var(--btn);color:#fff;border-color:rgba(255,255,255,.25);font-weight:600;font-size:.86em;height:2.3em}.g3 .n{text-align:right}
+.g3 td span{transition:opacity .12s}.g3 tr.new td{background:var(--gs)}.g3 tr.new td span{opacity:0}.g3 tr.new td.in span,.g3 tr.new td.sx span{opacity:1}
+.pdf{position:absolute;bottom:100%;width:16.5em;height:12.5em;padding:1em 1.1em;background:var(--paper);color:#1b211d;transform-origin:50% 100%;transform:translateZ(.4em) rotateX(-57deg);box-shadow:0 0 0 1px var(--pline);display:flex;flex-direction:column;gap:.42em;font-size:1em;line-height:1.3}
+.pdf::before{content:"";position:absolute;left:3%;right:3%;top:100%;height:3.6em;background:linear-gradient(rgba(var(--sh),.34),transparent);transform:rotateX(90deg);transform-origin:50% 0;filter:blur(.35em)}
+.pdf b{font-size:1.18em;font-weight:680;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:1em}.pdf b i{font-style:normal;color:#b3261e;font-size:.76em;font-weight:700}.pdf small{font-size:.9em;color:#59635d}
+.pdf ul{list-style:none;padding:0;margin-top:.3em;border-top:1px solid var(--pline)}.pdf li{display:flex;justify-content:space-between;gap:1em;padding:.42em .3em;border-bottom:1px solid var(--pline);font-variant-numeric:tabular-nums;transition:background-color .2s}.pdf li.rd{background:#d7f0e0}
+.pdf .scan{position:absolute;left:0;right:0;top:0;height:2px;background:#107c41;opacity:0}.pdf.on .scan{opacity:1}
+.p1{left:6.1em}.p2{left:31.7em}.p3{left:52.1em}
+.fly{position:absolute;left:0;top:0;padding:.3em .55em;background:var(--g);color:var(--bg);font-size:1.2em;font-weight:650;line-height:1;white-space:nowrap;transform-origin:0 100%;font-variant-numeric:tabular-nums;will-change:transform}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.stat b{font:600 clamp(26px,3.4vw,34px)/1.1 "Fira Code",monospace;color:var(--primary);display:block}
-.stat span{color:var(--muted);font-size:14px}
+/* questions */
+.qh{grid-column:1/9}.q{grid-column:1/6;list-style:none;padding:0;display:grid}
+.q li{display:grid;box-shadow:inset 0 1px var(--line)}.q button{display:flex;align-items:center;gap:18px;padding:16px 28px;border:0;background:none;text-align:left;font-size:clamp(22px,2.1vw,32px);line-height:1.15;letter-spacing:-.025em;transition:background-color .15s}.q button b{font-weight:600;color:var(--mut);transition:color .15s}.q button[aria-pressed=true]{background:var(--gs)}.q button[aria-pressed=true] b{color:var(--gi);font-weight:680}
+.ans{grid-column:6/13;padding:0;display:flex;flex-direction:column}
+.find{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;border-bottom:1px solid var(--line2);color:var(--mut)}.find input{flex:1;min-width:0;height:54px;border:0;background:none;color:var(--ink);font-size:18px}.find input::placeholder{color:var(--mut);opacity:1}.find input:focus-visible{outline:none}.find:focus-within{box-shadow:inset 0 -2px var(--g)}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none}
+.car{display:inline-block;width:2px;height:22px;background:var(--g);vertical-align:-4px;margin-left:1px}
+.say{margin-top:auto;padding:14px 20px 16px;border-top:1px solid var(--line2);font-size:20px;font-weight:650;letter-spacing:-.015em;min-height:60px}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}.t th,.t td{height:38px;padding:0 12px;text-align:left;white-space:nowrap;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.t th{background:var(--head);color:var(--headink);font-weight:600;font-size:13.5px}.t .n{text-align:right}
+.ans tr.off td{opacity:.28}.ans tr td{transition:opacity .2s}.t td.hit{box-shadow:inset 0 0 0 2px var(--g);opacity:1!important;font-weight:650}
+.cmp{grid-column:1/13;width:100%;border-collapse:separate;border-spacing:0}.cmp th{padding:0 28px;height:56px;text-align:left;font-size:21px;letter-spacing:-.015em;font-weight:680;width:50%}.cmp td{padding:14px 28px;vertical-align:top;font-size:18px;box-shadow:inset 1px 0 var(--line),inset 0 1px var(--line)}.cmp td:first-child{color:var(--mut)}.cmp td:last-child{font-weight:600}.cmp th:last-child{color:var(--gi)}
 
-/* sections */
-section{padding:84px 0}
-.sec-head{max-width:720px;margin-bottom:40px}
-.kicker{font:600 12px "Fira Code",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.025em;margin:10px 0 12px}
-.sec-head p{color:var(--fg-soft);margin:0;font-size:17px}
-.alt{background:var(--bg-2);border-block:1px solid var(--border)}
+/* one line, six steps */
+.jr{align-items:start}.jt{grid-column:1/6}.jt li{list-style:none;min-height:66vh;display:flex;flex-direction:column;justify-content:center;padding:0 40px 0 28px}.jt ol{padding:calc(17vh - 70px) 0 calc(17vh - 42px)}.jt h3{font-size:clamp(26px,2.5vw,38px);line-height:1.08;letter-spacing:-.03em;color:var(--mut);transition:color .3s}.jt p{margin-top:12px;color:var(--mut);max-width:38ch}.jt li.on h3{color:var(--ink)}
+.jv{grid-column:6/13;position:sticky;top:calc(var(--fb) + var(--ch));height:calc(100vh - var(--fb) - var(--ch) - var(--tab));height:calc(100svh - var(--fb) - var(--ch) - var(--tab));display:flex;flex-direction:column;overflow:clip}
+.desk{position:relative;flex:1;min-height:0;background:var(--head);box-shadow:inset 1px 0 var(--line2)}
+.desk>div{position:absolute;transition:opacity .35s,transform .55s var(--eio)}
+.win{left:8%;top:0;bottom:0;margin:auto 0;height:max-content;width:84%;background:var(--bg);border:1px solid var(--line2);box-shadow:0 18px 40px rgba(var(--sh),.13)}
+.win h4{display:flex;align-items:center;gap:10px;height:54px;padding:0 20px;border-bottom:1px solid var(--line2);font-size:18px;font-weight:650;letter-spacing:-.01em}.win .t td{height:52px;font-size:16px}
+.win ul{list-style:none;padding:0}.win li{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;border-bottom:1px solid var(--line);font-size:17px;font-variant-numeric:tabular-nums}.win li time{margin-left:auto;color:var(--mut);font-size:14px}.win .ic{color:#b3261e}
+.new1{background:var(--gs)}
+.pg{left:22%;top:7%;width:56%;aspect-ratio:1/1.08;max-height:84%;padding:5% 6%;background:var(--paper);color:#1b211d;border:1px solid var(--pline);box-shadow:0 18px 44px rgba(var(--sh),.18);font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.pg b{display:block;font-size:21px;font-weight:680;letter-spacing:-.02em}.pg dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin-top:16px}.pg dt{color:#59635d}.pg dd{font-weight:600}.pg table{width:100%;margin-top:18px;border-collapse:collapse}.pg td,.pg th{padding:7px 6px;border-bottom:1px solid var(--pline);text-align:left;font-weight:400}.pg th{color:#59635d;font-size:13.5px}.pg td:last-child,.pg th:last-child{text-align:right}
+.mk{box-shadow:0 0 0 2px #107c41;background:#e2f4e9;padding:1px 6px;margin-left:-6px}
+.old{transform:translate(-5%,3%) rotate(-3deg);opacity:0}
+.nt{position:absolute;left:0;right:0;bottom:0;padding:12px 6%;background:#d7f0e0;color:#0b4a27;font-weight:650;font-size:15px}
+.ln{background:var(--bg);border-top:2px solid var(--g)}.ln .t td{height:52px;font-size:16.5px}.ln .t td span{opacity:0;transition:opacity .3s .15s}.ln td.got span{opacity:1}.ln .t th{font-size:13px}.ln td.fresh{background:var(--gs)}
+.desk>div{opacity:0;pointer-events:none}
+[data-s="1"] .d1,[data-s="2"] .d2,[data-s="3"] .d3,[data-s="4"] .d4,[data-s="5"] .d5,[data-s="6"] .d6{opacity:1;transform:none!important}
+[data-s="2"] .old{opacity:.5;transform:translate(-7%,2%) rotate(-3deg)!important}
+.d2,.d4,.d5{transform:translateY(34px)}.d3,.d6{transform:translateY(26px)}
+.rep{display:flex;gap:18px;left:9%;right:9%;top:12%}.rep span{flex:1;display:block;aspect-ratio:1/1.3;padding:9% 5%;background:var(--paper);color:#1b211d;border:1px solid var(--pline);box-shadow:0 14px 34px rgba(var(--sh),.15);font-weight:680;font-size:16px;line-height:1.2;letter-spacing:-.01em}.rep span i{display:block;height:5px;background:#dfe4e1;margin-top:9px}.rep span i:nth-of-type(1){margin-top:18px}.rep span i:nth-of-type(3n){width:62%}
+.sendto{left:9%;right:9%;bottom:9%;display:flex;align-items:center;gap:12px;min-height:54px;padding:0 18px;background:var(--bg);border:1px solid var(--line2);font-weight:600}
 
-/* before/after */
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media (max-width:760px){.ba{grid-template-columns:1fr}}
-.ba-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
-.ba-card h3{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:10px}
-.ba-card ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.ba-card li{display:flex;gap:10px;color:var(--fg-soft)}
-.ba-card li svg{flex:none;width:20px;height:20px;margin-top:2px}
-.ba-card.before li svg{color:var(--bad)}.ba-card.after li svg{color:var(--ok)}
-.ba-card.after{border-color:color-mix(in srgb,var(--primary-2) 45%,var(--border));background:var(--card)}
-.tag{font:600 12px "Fira Sans",sans-serif;padding:4px 8px;border-radius:6px}
+/* the live workbook */
+.wb{border-top:2px solid var(--g);border-bottom:1px solid var(--line2);background:var(--bg);position:relative;z-index:7}
+.wfx{display:none}
+.wt{display:flex;border-bottom:1px solid var(--line2);background:var(--head);overflow-x:auto;scrollbar-width:none}.wt button{min-height:50px;padding:0 24px;border:0;border-right:1px solid var(--line2);background:none;color:var(--mut);font-weight:600;white-space:nowrap;transition:background-color .15s,color .15s}.wt button[aria-selected=true]{background:var(--bg);color:var(--gi);box-shadow:inset 0 3px var(--g)}.wt button:focus-visible{outline-offset:-4px}
+.tb{display:flex;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line2)}.tb .find{flex:1 1 300px;border:0;min-height:58px}.slc{display:flex;flex-wrap:wrap;gap:8px;padding:9px 16px}.slc button{min-height:40px;padding:0 14px;border:1px solid var(--line2);background:var(--bg);font-size:15px;font-weight:600;color:var(--mut);transition:border-color .15s,background-color .15s,color .15s}.slc button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}.cnt{padding:0 20px 0 8px;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+.sc{height:min(560px,62vh);overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--line2) transparent}.sc .t th{position:sticky;top:0;z-index:2;background:var(--btn);color:#fff;border-color:rgba(255,255,255,.22);height:40px;font-size:14px}.sc .t td{cursor:cell}.sc .t tr.f td{border-top:1px solid var(--line2)}.sc .t td.ref{font-weight:650}.sc .t :is(th,td):first-child{position:sticky;left:0;z-index:1;background:var(--bg)}.sc .t th:first-child{z-index:3;background:var(--btn)}.sc td:focus{outline:2px solid var(--g);outline-offset:-2px;border-radius:0}.sc mark{background:#ffd84d;color:#141916}.lk2{color:var(--gi);text-decoration:underline;text-underline-offset:3px}
+.none{padding:60px 24px;text-align:center;font-size:18px}
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}.kp{grid-column:1/13;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line2)}.kp div{padding:18px 24px;border-right:1px solid var(--line)}.kp b{display:block;font-size:42px;line-height:1.05;font-weight:680;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.kp span{color:var(--mut);font-size:15px}
+.fig{grid-column:span 6;padding:20px 24px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.fig h3{font-size:18px;margin-bottom:12px}.fig button{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:12px;width:100%;min-height:36px;padding:0;border:0;background:none;text-align:left;font-size:15.5px}.bar{display:flex;height:18px}.bar i{display:block;height:100%}.bn{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.cNOT{background:#e0606c}.cPARTIAL{background:#e2b01e}.cORDERED{background:#4a8fd0}.cRECEIVED{background:#2f9d5b}.cG{background:var(--g)}
+.wk{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;gap:10px;height:176px}.wk div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13.5px;color:var(--mut)}.wk b{color:var(--ink);font-size:15px}.wk i{display:block;background:var(--g);margin:4px 0 6px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14.5px;color:var(--mut)}.lg i{display:inline-block;width:11px;height:11px;margin-right:7px}
 
-/* workflow */
-.flow{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-@media (max-width:980px){.flow{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){.flow{grid-template-columns:1fr}}
-.flow-line{position:absolute;left:4%;right:4%;top:34px;height:3px;background:var(--border);border-radius:3px;overflow:hidden}
-.flow-line i{position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease)}
-.flow.in .flow-line i{transform:scaleX(1)}
-@media (max-width:980px){.flow-line{display:none}}
-.step{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px 16px;box-shadow:var(--shadow);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
-.step:hover{transform:translateY(-4px);border-color:var(--primary-2);box-shadow:var(--shadow-lg)}
-.step-n{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);font:600 14px "Fira Code",monospace;margin-bottom:12px;position:relative;z-index:1}
-.step h4{margin:0 0 6px;font-size:15px}
-.step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
-
-/* demo */
-.tabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--border);padding:5px;border-radius:12px;box-shadow:var(--shadow);position:relative;flex-wrap:wrap}
-.tab{position:relative;z-index:1;border:0;background:none;color:var(--fg-soft);font:600 14px "Fira Sans";padding:10px 16px;border-radius:8px;cursor:pointer;min-height:42px;display:flex;align-items:center;gap:8px;transition:color .25s}
-.tab svg{width:16px;height:16px}
-.tab[aria-selected="true"]{color:var(--on-primary)}
-.tab-ink{position:absolute;z-index:0;top:5px;height:calc(100% - 10px);border-radius:8px;background:var(--primary);transition:transform .25s var(--ease),width .25s var(--ease)}
-.panel{margin-top:22px;animation:panelIn .5s var(--ease)}
-.panel[hidden]{display:none}
-@keyframes panelIn{from{opacity:0;transform:translateY(12px)}}
-.demo-note{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:14px}
-.demo-note svg{width:16px;height:16px;color:var(--accent)}
-
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-@media (max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-
-.kpi small{display:block;font-size:13px;color:var(--muted);font-weight:600}
-.kpi b{font:600 28px/1.2 "Fira Code",monospace;color:var(--c,var(--fg))}
-.charts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
-@media (max-width:860px){.charts{grid-template-columns:1fr}}
-.chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
-.chart-card h4{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
-.chart-card h4 span{font:500 12px "Fira Code",monospace;color:var(--muted)}
-.chart-box{position:relative;height:240px}
-
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.search{flex:1 1 300px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:0 14px;min-height:46px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
-.search:focus-within{border-color:var(--primary-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary-2) 22%,transparent)}
-.search svg{width:18px;height:18px;color:var(--muted);flex:none}
-.search input{flex:1;border:0;background:none;color:var(--fg);font:15px "Fira Sans";min-height:44px;outline:none}
-.search label{position:absolute;left:-9999px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--border);background:var(--card);color:var(--fg-soft);font:600 12.5px "Fira Sans";padding:0 12px;min-height:36px;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease)}
-.chip:hover{border-color:var(--primary-2)}
-.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.count{font:500 13px "Fira Code",monospace;color:var(--muted);margin-left:auto}
-.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:auto;max-height:520px}
-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:860px}
-thead th{position:sticky;top:0;z-index:1;background:var(--primary);color:var(--on-primary);text-align:left;font-weight:600;font-size:13px;padding:11px 12px;white-space:nowrap}
-:root[data-theme="dark"] thead th{color:var(--on-primary)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) thead th{color:var(--on-primary)}}
-tbody td{padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;color:var(--fg-soft)}
-tbody tr{transition:background .15s}
-tbody tr:hover{background:var(--bg-2)}
-tbody tr.first td{border-top:2px solid color-mix(in srgb,var(--primary) 35%,var(--border))}
-tbody tr.anim{animation:rowIn .4s var(--ease) both}
-@keyframes rowIn{from{opacity:0;transform:translateY(6px)}}
-td.num{font-family:"Fira Code",monospace;text-align:right}
-td.ref{font-family:"Fira Code",monospace;color:var(--primary);font-weight:500}
-td.ref a{text-decoration:none;border-bottom:1px dashed currentColor}
-.st{display:inline-block;font:600 11px "Fira Code",monospace;padding:4px 8px;border-radius:6px;letter-spacing:.04em}
-.st-RECEIVED{background:var(--ok-soft);color:var(--ok)}
-.st-ORDERED,.st-OPEN{background:var(--info-soft);color:var(--info)}
-.st-PARTIAL{background:var(--warn-soft);color:var(--warn)}
-.st-NOT-ORDERED{background:var(--bad-soft);color:var(--bad)}
-.empty{padding:40px;text-align:center;color:var(--muted)}
-mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 2px}
-
-/* features */
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:900px){.features{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:580px){.features{grid-template-columns:1fr}}
-.feat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
-.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary-2)}
-.feat-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--info-soft);color:var(--primary);margin-bottom:14px;transition:transform .25s var(--ease)}
-.feat:hover .feat-ic{transform:rotate(-8deg) scale(1.08)}
-.feat-ic svg{width:22px;height:22px}
-.feat h3{margin:0 0 6px;font-size:17px}
-.feat p{margin:0;color:var(--muted);font-size:14.5px}
-.feat code{font-size:12px;background:var(--bg-2);padding:2px 6px;border-radius:5px;color:var(--fg-soft)}
+/* macros */
+.mac{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));box-shadow:inset 0 1px var(--line2);background:var(--bg)}.mac>div{padding:28px}.mac .m1{grid-column:1/5}.mac .m2{grid-column:5/13;display:flex;align-items:center;background:var(--head);box-shadow:inset 1px 0 var(--line);min-height:196px}.mac h3{font-size:clamp(22px,1.9vw,28px);line-height:1.12;letter-spacing:-.025em}.mac p{margin-top:10px;color:var(--mut);max-width:44ch}
+.v{width:100%;display:flex;align-items:center;gap:22px;font-size:15.5px;font-variant-numeric:tabular-nums}.v .sh{background:var(--paper);color:#1b211d;border:1px solid var(--pline);padding:14px 16px;min-width:0}.v .sh u{text-decoration:none;display:block;padding:3px 6px;margin:0 -6px}.v .cells{display:grid;border:1px solid var(--line2);background:var(--bg);flex:1;min-width:0}.v .cells div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.v .cells span{padding:7px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v .ar{flex:none;width:34px;height:18px;color:var(--g)}
+.play .ap{animation:ap .45s var(--eo) both;animation-delay:calc(var(--i)*110ms + 120ms)}@keyframes ap{from{opacity:0;transform:translateX(-14px)}}
+.play .hl{animation:hl .5s ease-out both;animation-delay:calc(var(--i)*170ms)}@keyframes hl{from{background:transparent;box-shadow:none}}
+.hl{background:#d7f0e0;color:#0b4a27}.v .cand{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:14px;min-height:40px;padding:0 14px;background:var(--bg);border:1px solid var(--line);margin-top:-1px}.v .cand i{display:block;height:12px;background:var(--line2);transform-origin:0 50%}.v .cand.w{border:2px solid var(--g);position:relative;font-weight:650}.v .cand.w i{background:var(--g)}.play .cand i{animation:gr .7s var(--eo) both;animation-delay:calc(var(--i)*120ms + 100ms)}@keyframes gr{from{transform:scaleX(0)}}
+.v .stack2{flex:1;min-width:0;display:grid}.tok{padding:1px 7px;margin:0 2px;background:var(--gs);color:var(--gi);font-weight:650;display:inline-block}
+.v .mini{width:92px;aspect-ratio:1/1.3;background:var(--paper);border:1px solid var(--pline);color:#1b211d;font-size:12.5px;line-height:1.25;font-weight:680;padding:11px 10px}.v .mini i{display:block;height:3px;background:#dfe4e1;margin-top:7px}
 
 /* code */
-.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.code-grid>*,.hero-grid>*,.ba>*,.charts>*{min-width:0}
-@media (max-width:900px){.code-grid{grid-template-columns:1fr}}
-.code{background:#111612;color:#DDE7E0;border-radius:var(--radius);padding:18px 20px;font:13px/1.65 "Fira Code",monospace;overflow:auto;box-shadow:var(--shadow-lg);border:1px solid #26302A}
-.code .k{color:#6FD39C}.code .s{color:#F5C77E}.code .c{color:#6B7FA8;font-style:italic}.code .f{color:#9EF0C9}
-.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.mod{display:flex;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:13px "Fira Code",monospace}
-.mod span{color:var(--muted)}
-.mod .barx{height:4px;background:var(--bg-2);border-radius:4px;margin-top:6px;overflow:hidden}
-.mod .barx i{display:block;height:100%;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
-.in .mod .barx i{transform:scaleX(var(--w))}
+.code{grid-column:1/8;background:var(--bg);overflow:auto;padding:24px 28px;font:15px/25px Consolas,"Cascadia Mono",ui-monospace,monospace;tab-size:4;white-space:pre}.code .k{color:#0b2fa8}.code .cm{color:#0a7a2f}.code .s{color:#9c2b1b}:root[data-theme=dark] .code .k{color:#8fb4ff}:root[data-theme=dark] .code .cm{color:#79c993}:root[data-theme=dark] .code .s{color:#f2a08f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .code .k{color:#8fb4ff}:root:not([data-theme=light]) .code .cm{color:#79c993}:root:not([data-theme=light]) .code .s{color:#f2a08f}:root:not([data-theme=light]) .nums i{mix-blend-mode:screen}}
+.mods{grid-column:8/13}.mods .t td{position:relative;height:34px;font-size:16px;background:var(--bg)}.mods .t td.n{width:58%;font-weight:600}.mods .db{position:absolute;left:0;top:3px;bottom:3px;background:linear-gradient(90deg,#63be7b,#c5e8cf);opacity:.75;transform-origin:0 50%}.mods .t td.n span{position:relative}:root[data-theme=dark] .mods .db{background:linear-gradient(90deg,#1f7a46,#1a3b29)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mods .db{background:linear-gradient(90deg,#1f7a46,#1a3b29)}}
+.sk{list-style:none;padding:0;grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg)}.sk li{padding:14px 28px;min-height:70px;display:flex;align-items:center;font-size:18px;font-weight:600;line-height:1.25;box-shadow:inset 1px 0 var(--line),inset 0 1px var(--line)}
+.end2{grid-column:1/13;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:40px 28px}.end2 p{flex:1 1 420px;font-size:clamp(24px,2.5vw,38px);line-height:1.12;font-weight:680;letter-spacing:-.03em}.end2 p span{color:var(--mut)}
+.foot{grid-column:1/13;padding:18px 28px 22px;color:var(--mut);font-size:15px;line-height:23px;box-shadow:inset 0 1px var(--line2)}
 
-/* skills */
-.skills{display:flex;flex-wrap:wrap;gap:10px}
-.skill{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-weight:500;font-size:14.5px;color:var(--fg-soft);transition:transform .25s var(--ease),border-color .25s}
-.skill:hover{transform:translateY(-2px);border-color:var(--accent)}
-footer{padding:40px 0 56px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
-.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-.disclaimer{display:flex;gap:10px;align-items:flex-start;background:var(--accent-soft);color:var(--fg);border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:28px}
-.disclaimer svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:1px}
-
-/* reveal */
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.js .stagger>*{opacity:0;transform:translateY(18px) scale(.98);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.stagger.in>*{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .js .reveal,.js .stagger>*{opacity:1;transform:none}
+@media (max-width:1100px){.intro{grid-column:1/13}.facts{grid-column:1/13;grid-template-columns:repeat(4,1fr)}.facts div{padding:12px 28px}.qh{grid-column:1/13}.sc .t{font-size:14.5px}.code{grid-column:1/13}.mods{grid-column:1/13}.sk{grid-template-columns:repeat(3,1fr)}.pg{left:14%;width:72%}.win{left:5%;width:90%}.ans .t,.ln .t{font-size:14px}.ans .t :is(th,td),.ln .t :is(th,td){padding:0 7px}}
+@media (max-width:820px){
+ :root{--rh:0px;--ch:0px;--tab:52px}body{font-size:17px}.nums,.cols{display:none}.sheet{background-size:25% 100%,100% var(--row)}
+ .nb,.fx{display:none}.fbar a.lk{padding:0 16px}.fxt{padding-left:18px;font-size:16px;font-weight:650;letter-spacing:-.015em}
+ .wfx{display:block;padding:11px 18px;min-height:64px;border-bottom:1px solid var(--line2);background:var(--gs);color:var(--gi);font-size:15.5px;line-height:1.35;font-weight:600}
+ .tabs a{padding:0 16px;font-size:15px}.tabs .end{display:none}
+ .hero .txt{padding:28px 18px 14px}.intro{padding:4px 18px 26px}.hero .lead{font-size:18px}.hero .go .btn{flex:1 1 100%}.facts{grid-template-columns:1fr 1fr}.facts div{padding:12px 18px}
+ .hero{min-height:0}.stage{container-type:inline-size;flex:none}.cam{font-size:calc(100cqw/43);height:26.5em;perspective:70em;perspective-origin:50% -4em}.plane{width:38em;margin-left:-19em;top:12em}.g3{font-size:1.4em}.g3 .hp{display:none}.g3 col:nth-child(1){width:16%!important}.g3 col:nth-child(2){width:17%!important}.g3 col:nth-child(3){width:10%!important}.g3 col:nth-child(4){width:18%!important}.g3 col:nth-child(6){width:14%!important}.g3 th{font-size:.76em}.g3 th,.g3 td{padding:0 .4em}.pdf{width:12.1em;height:12.4em;padding:.9em .9em}.pdf b i{display:none}.p1{left:.2em}.p2{left:12.95em}.p3{left:25.7em}.pdf small{display:none}
+ .pad{padding:28px 18px}.qh,.q,.ans,.jt,.jv,.mac .m1,.mac .m2,.cmp{grid-column:1/13}.q button{padding:14px 18px;font-size:22px}.ans{overflow-x:auto}.ans .hp,.ans .t :is(th,td):nth-child(3){display:none}.ans .t{font-size:14px}.ans .t th,.ans .t td{padding:0 7px}.ans .t th{font-size:13px}.t th,.t td{padding:0 10px}.cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:100%}.cmp thead{display:none}.cmp td{padding:14px 18px 4px;box-shadow:inset 0 1px var(--line2);font-size:17px}.cmp td:last-child{padding:0 18px 16px;box-shadow:none}
+ .jr{display:flex;flex-direction:column;align-items:stretch}.jv{order:-1;top:var(--fb);height:min(48svh,430px);border-bottom:1px solid var(--line2);z-index:8}.jt ol{padding:0}.jt li{min-height:56svh;padding:0 18px;justify-content:flex-start;padding-top:32px}.jt li:last-child{min-height:44svh}.ln .hp{display:none}.ln .t td{height:44px;font-size:13.5px;padding:0 5px}.ln .t th{padding:0 5px;font-size:12px}.ln .t .st{padding:0 5px}.pg{left:12%;width:76%;aspect-ratio:auto;top:5%;padding:16px 18px;font-size:14px}.pg b{font-size:18px}.pg dl{margin-top:8px;gap:3px 14px}.pg table{margin-top:8px}.pg td,.pg th{padding:4px}.win li{height:44px;font-size:15px}.win h4{height:44px;font-size:16px}.win .t td{height:40px;font-size:14px;padding:0 7px}.win .t th{padding:0 7px;font-size:12.5px}.rep{gap:10px;top:7%;left:5%;right:5%}.rep span{font-size:13.5px;padding:12px 10px}.sendto{left:5%;right:5%;bottom:6%;min-height:46px;font-size:15px}
+ .sc{height:60svh}.slc{padding:0 14px 12px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.slc button{flex:none;min-height:44px}.cnt{padding:0 18px 12px}.tb .find{padding:0 18px}
+ .kp{grid-template-columns:1fr 1fr}.kp div{padding:14px 18px;border-bottom:1px solid var(--line)}.kp b{font-size:34px}.fig{grid-column:1/13;padding:18px}.fig button{grid-template-columns:104px 1fr 34px;min-height:44px}
+ .mac>div{padding:22px 18px}.mac .m2{min-height:0}.v{gap:12px;font-size:14.5px;flex-wrap:wrap}.v .ar{transform:rotate(90deg);margin:0 auto;flex:1 1 100%;height:18px}.v .sh{flex:1 1 100%}.v .cells{flex:1 1 100%}.v .cand{grid-template-columns:118px 1fr 34px;gap:10px}.v .mini{flex:1;width:auto}
+ .code{padding:18px;font-size:13.5px;line-height:23px}.sk{grid-template-columns:1fr 1fr}.sk li{padding:12px 18px;font-size:16.5px}.end2,.foot{padding-left:18px;padding-right:18px}.end2 .btn{flex:1 1 100%}
 }
-/* Polish 18.11.2026: Charles Liu's UI rules + Emil Kowalski motion rules */
-a{text-underline-offset:.2em}
-h1,h2,h3{text-wrap:balance}
-p{text-wrap:pretty}
-sup{line-height:0;position:relative;vertical-align:baseline;top:-.5em}
-.btn-primary:active,.btn-ghost:active,.icon-btn:active,.chip:active{transform:scale(.97);transition-duration:.1s}
-@media (hover:none){.icon-btn:hover,.btn-primary:hover,.btn-ghost:hover,.step:hover,.feat:hover,.feat:hover .feat-ic,.skill:hover{transform:none}}
-/* Apple design pass (26.11.2026, Osama: "apply the apple design skill"). No layout or colour changes:
-   taps answer at once (no double-tap-zoom wait, no grey flash), light/dark switches cross-fade instead of jumping,
-   and the page follows the system settings "Reduce transparency" and "Increase contrast". */
-a,button,summary,label,select,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:ease}
-@media (prefers-reduced-transparency:reduce){header.nav{background:var(--bg)}}
-@media (prefers-contrast:more){:root[data-theme="light"],:root:not([data-theme]){--border:#9AA39C}:root[data-theme="dark"]{--border:#5A675E}}
-/* Impeccable pass (26.11.2026, Osama: "apply impeccable"; polish, layout kept): no label above the headline,
-   numbers that line up in figures and tables, and the browser's own surfaces in the site's colours */
-[data-count],.kpis,.mini-kpis,td,th,.stat,.stats{font-variant-numeric:tabular-nums}
-::selection{background:var(--accent);color:#16211A}
-html{scrollbar-color:color-mix(in srgb,var(--accent-ink) 55%,var(--bg-2)) var(--bg)}
-input,textarea{caret-color:var(--accent-ink)}
-/* 26.11.2026 (Osama: heroes too slow to appear): the hero is complete on the first frame: no fade-in, the dashboard panes,
-   bars and tracker rows are already in place. Scroll reveals below the hero are unchanged. */
-.hero .reveal{opacity:1;transform:none;transition:none}
-.hero .pane.p1,.hero .pane.p2,.hero .mini-bars span{animation:none}
-.hero .mini-row{opacity:1;animation:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+@media (prefers-contrast:more){:root{--line:#9aa39d;--line2:#5b645e}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
-  <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-  <symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
-  <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-f" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+<symbol id="i-d" viewBox="0 0 24 24"><path d="M3 6h6l2 2.500h10V19H3z"/></symbol>
+<symbol id="i-m" viewBox="0 0 24 24"><path d="M3 5.500h18v13H3zM3 7l9 6.500L21 7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></symbol>
+<symbol id="i-ar" viewBox="0 0 34 18"><path d="M1 9h31M25 2l7 7-7 7"/></symbol>
 </svg>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Back to top">
-      <span class="brand-mark"><svg aria-hidden="true" width="18" height="18"><use href="#i-box"/></svg></span>
-      Supply Chain Control
-    </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#problem">Problem</a><a href="#workflow">Workflow</a><a href="#demo">Live demo</a><a href="#automation">Automation</a><a href="#skills">Skills</a>
-    </nav>
-    <button class="icon-btn" id="themeBtn" aria-label="Switch colour theme"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
-  </div>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="fbar">
+  <a class="nb" href="#overview" aria-label="Supply Chain Control, back to the top"><span id="nb" aria-hidden="true">A1</span></a>
+  <span class="fx" aria-hidden="true">fx</span><span class="fxt" id="fx" aria-hidden="true">Supply Chain Control System</span>
+  <button type="button" id="theme" aria-label="Switch between light and dark"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+  <a class="lk" href="https://osamasunaallah.github.io/Portfolio/">All projects</a>
 </header>
+<div class="cols" id="cols" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span></div>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="reveal">
-        <h1>One workbook that runs purchasing, <span class="hl">from request to invoice.</span></h1>
-        <p class="lead">I designed and built a supply chain control system for a growing engineering company. It turns purchase request and purchase order PDFs into live trackers, links every line to its invoice, and sends the team daily status reports, all inside Excel.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#demo">Explore the live demo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="#workflow">See the workflow</a>
-        </div>
-        <div class="meta">
-          <span><svg aria-hidden="true"><use href="#i-users"/></svg>Built &amp; maintained by Osama Sunaallah</span>
-          <span><svg aria-hidden="true"><use href="#i-shield"/></svg>Demo uses placeholder data</span>
-        </div>
-      </div>
-      <div class="stack" aria-hidden="true">
-        <div class="pane p1">
-          <div class="bar">dashboard.xlsm</div>
-          <div class="mini-kpis">
-            <div class="mini-kpi"><small>Open PRs</small><b data-count="12">0</b></div>
-            <div class="mini-kpi"><small>Open POs</small><b data-count="18">0</b></div>
-            <div class="mini-kpi"><small>Received</small><b data-count="86" data-suffix="%">0</b></div>
-          </div>
-          <div class="mini-bars">
-            <span style="height:45%;animation-delay:.3s"></span><span style="height:70%;animation-delay:.38s"></span><span style="height:55%;animation-delay:.46s"></span><span style="height:88%;animation-delay:.54s"></span><span style="height:62%;animation-delay:.62s"></span><span style="height:76%;animation-delay:.7s"></span><span style="height:40%;animation-delay:.78s"></span><span style="height:95%;animation-delay:.86s"></span>
-          </div>
-        </div>
-        <div class="pane p2">
-          <div class="bar">PO Tracker</div>
-          <div class="mini-rows">
-            <div class="mini-row" style="animation-delay:.9s"><span>PO-1024</span><span class="st st-RECEIVED">RECEIVED</span></div>
-            <div class="mini-row" style="animation-delay:1.05s"><span>PO-1025</span><span class="st st-PARTIAL">PARTIAL</span></div>
-            <div class="mini-row" style="animation-delay:1.2s"><span>PO-1026</span><span class="st st-OPEN">OPEN</span></div>
-            <div class="mini-row" style="animation-delay:1.35s"><span>PO-1027</span><span class="st st-RECEIVED">RECEIVED</span></div>
-          </div>
-        </div>
-      </div>
+<div class="nums" id="nums" aria-hidden="true"><i id="nband"></i><span id="ntxt"></span></div>
+<div class="sheet" id="sheet">
+<div id="sel" aria-hidden="true"></div>
+
+<section id="overview" class="hero" aria-labelledby="h1">
+  <div class="r">
+    <div class="c txt" data-sel data-fx="Built and maintained by Osama Sunaallah">
+      <h1 id="h1">One workbook that runs purchasing, from request to invoice.</h1>
     </div>
-    <div class="stats stagger" id="stats">
-      <div class="stat"><b data-count="6000" data-suffix="+">0</b><span>lines of VBA I wrote</span></div>
-      <div class="stat"><b data-count="16">0</b><span>VBA modules</span></div>
-      <div class="stat"><b data-count="2300" data-suffix="+">0</b><span>PO lines tracked</span></div>
-      <div class="stat"><b data-count="3">0</b><span>automated PDF reports</span></div>
+    <div class="c intro">
+      <p class="lead">I built it in Excel and VBA for a growing engineering company. It reads request and order PDFs into live trackers, links every line to its invoice, and sends the team daily status reports.</p>
+      <div class="go"><button class="btn" type="button" id="imp">Import a request</button><a class="btn b2" href="#workbook">Open the live workbook</a></div>
+    </div>
+    <dl class="c facts">
+      <div><dt>lines of VBA I wrote</dt><dd>6,000+</dd></div><div><dt>VBA modules</dt><dd>16</dd></div><div><dt>PO lines tracked</dt><dd>2,300+</dd></div><div><dt>automated PDF reports</dt><dd>3</dd></div>
+    </dl>
+  </div>
+  <div class="stage" id="stage" role="img" aria-label="Animation: the lines of a purchase request, a purchase order and an invoice drop from their PDFs into the same three rows of the workbook"><div class="cam"><div class="plane" id="plane" aria-hidden="true">
+    <div class="pdf p1" data-c="0,1,2"><i class="scan"></i><b><span>Purchase request</span><i>PDF</i></b><small class="dn">PR-019, Job 104</small><ul></ul></div>
+    <div class="pdf p2" data-c="3,4"><i class="scan"></i><b><span>Purchase order</span><i>PDF</i></b><small class="dn">PO-1026, Supplier C</small><ul></ul></div>
+    <div class="pdf p3" data-c="5,6"><i class="scan"></i><b><span>Invoice</span><i>PDF</i></b><small class="dn">INV-5031, Supplier C</small><ul></ul></div>
+    <table class="g3"><colgroup><col style="width:12%"><col style="width:15%"><col style="width:9%"><col style="width:13%"><col style="width:15%" class="hp"><col style="width:11%"><col style="width:12%" class="hp"><col></colgroup><thead><tr><th>PR No.</th><th>Item</th><th class="n">Qty</th><th>PO No.</th><th class="hp">Supplier</th><th class="n">Received</th><th class="hp">Invoice</th><th>Status</th></tr></thead><tbody></tbody></table>
+  </div></div></div>
+</section>
+
+<div class="gap"></div>
+<section id="questions" aria-labelledby="h-q">
+  <div class="r"><div class="c qh pad"><h2 id="h-q">Three questions, answered in seconds</h2><p class="lead" style="margin-top:18px">Purchasing lived in PDFs, emails and memory. With many projects running at once, nobody could answer these quickly.</p></div></div>
+  <div class="r">
+    <ul class="c q" id="qs"><li><button type="button" aria-pressed="true" data-q="0"><b>Has this been ordered?</b></button></li><li><button type="button" aria-pressed="false" data-q="1"><b>Has it arrived?</b></button></li><li><button type="button" aria-pressed="false" data-q="2"><b>Where is the invoice?</b></button></li></ul>
+    <div class="c ans" data-sel data-fx="Pick a question to search the sheet"><div class="find" aria-hidden="true"><svg class="ic"><use href="#i-s"/></svg><span style="color:var(--ink);font-size:18px"><span id="qt"></span><i class="car"></i></span></div>
+      <table class="t" id="qa"><thead><tr><th>PR No.</th><th>Item</th><th class="n">Qty</th><th>PO No.</th><th class="n">Received</th><th class="hp">Invoice</th><th>Status</th></tr></thead><tbody></tbody></table>
+      <p class="say" id="say" role="status"></p></div>
+  </div>
+  <div class="gap" style="--n:2"></div>
+  <div class="r"><table class="c cmp"><thead><tr><th scope="col">Before</th><th scope="col">With the workbook</th></tr></thead><tbody>
+    <tr><td>Purchase requests typed by hand from PDFs, line by line</td><td>One click imports new PRs and POs straight from their PDFs</td></tr>
+    <tr><td>No single view of what is ordered, partial or still waiting</td><td>Every line shows its status, balance, deadline and owner</td></tr>
+    <tr><td>Invoices filed in folders with no link back to the order</td><td>Invoice numbers become clickable links to the right PDF</td></tr>
+    <tr><td>Status updates collected by phone and chat every morning</td><td>Daily status reports are built as PDFs and emailed automatically</td></tr></tbody></table></div>
+</section>
+
+<div class="gap" style="--n:4"></div>
+<section id="line" aria-labelledby="h-l">
+  <div class="r"><div class="c qh pad" data-sel data-fx="Data is entered once, then reused everywhere"><h2 id="h-l">One line, from request to closed order</h2><p class="lead" style="margin-top:18px">Each stage feeds the next automatically. Data is entered once, then reused everywhere it is needed.</p></div></div>
+  <div class="r jr">
+    <div class="c jt"><ol id="steps">
+      <li><h3>1. PR received</h3><p>Engineers raise purchase requests as PDFs in a shared folder.</p></li>
+      <li><h3>2. Auto-import</h3><p>VBA reads each PDF, parses items, quantities and job numbers, and spots revisions.</p></li>
+      <li><h3>3. Supply Chain Master</h3><p>Lines are tracked by PR with ordered quantity, balance, deadline and owner.</p></li>
+      <li><h3>4. PO Tracker</h3><p>Issued POs are imported and matched back to their PR lines.</p></li>
+      <li><h3>5. Receive and invoice</h3><p>Received quantities sync back, and invoices are linked and dated.</p></li>
+      <li><h3>6. Close and report</h3><p>Completed PRs move to the archive, and the dashboard and reports refresh.</p></li></ol></div>
+    <div class="jv" id="jv" data-s="1" aria-hidden="true">
+      <div class="desk">
+        <div class="win d1"><h4><svg class="ic" style="color:var(--g)"><use href="#i-d"/></svg>Purchase requests</h4><ul><li><svg class="ic"><use href="#i-f"/></svg>PR-016.pdf<time>Mon</time></li><li><svg class="ic"><use href="#i-f"/></svg>PR-017.pdf<time>Mon</time></li><li><svg class="ic"><use href="#i-f"/></svg>PR-018.pdf<time>Tue</time></li><li class="new1"><svg class="ic"><use href="#i-f"/></svg><b>PR-019.pdf</b><time>Now</time></li></ul></div>
+        <div class="pg old d2o"><b>Purchase request</b><dl><dt>PR No.</dt><dd>PR-019, revision 1</dd></dl></div>
+        <div class="pg d2"><b>Purchase request</b><dl><dt>PR No.</dt><dd><span class="mk">PR-019</span>, revision 2</dd><dt>Job</dt><dd><span class="mk">Job 104</span></dd><dt>Raised by</dt><dd>Engineer 2</dd></dl><table><tr><th>Description</th><th>Qty</th></tr><tr><td><span class="mk">Item 14</span></td><td><span class="mk" style="margin:0 -6px 0 0">20 Nos</span></td></tr></table><p class="nt">Revision 2 found, revision 1 replaced</p></div>
+        <div class="win d3"><h4>Supply Chain Master</h4><table class="t"><thead><tr><th>Item</th><th class="n">Ordered</th><th class="n">Balance</th><th>Deadline</th><th>Owner</th></tr></thead><tbody><tr><td>Item 12</td><td class="n">5</td><td class="n">0</td><td>02-Jan</td><td>Engineer 1</td></tr><tr><td>Item 13</td><td class="n">2</td><td class="n">2</td><td>05-Jan</td><td>Engineer 4</td></tr><tr class="new1"><td><b>Item 14</b></td><td class="n">0</td><td class="n"><b>20</b></td><td><b>08-Jan</b></td><td><b>Engineer 2</b></td></tr><tr><td>Item 15</td><td class="n">10</td><td class="n">0</td><td>11-Jan</td><td>Engineer 3</td></tr></tbody></table></div>
+        <div class="pg d4"><b>Purchase order</b><dl><dt>PO No.</dt><dd><span class="mk">PO-1026</span></dd><dt>Supplier</dt><dd>Supplier C</dd><dt>Job</dt><dd>Job 104</dd></dl><table><tr><th>Description</th><th>Qty</th></tr><tr><td><span class="mk">Item 14</span></td><td>20 Nos</td></tr></table></div>
+        <div class="pg d5"><b>Invoice</b><dl><dt>Invoice No.</dt><dd><span class="mk">INV-5031</span></dd><dt>Order</dt><dd>PO-1026</dd><dt>Supplier</dt><dd>Supplier C</dd></dl><table><tr><th>Received</th><th>Qty</th></tr><tr><td>Item 14</td><td><span class="mk" style="margin:0 -6px 0 0">20 of 20</span></td></tr></table></div>
+        <div class="rep d6"><span>Daily status<i></i><i></i><i></i><i></i><i></i><i></i></span><span>Open POs<i></i><i></i><i></i><i></i><i></i><i></i></span><span>Invoices pending<i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="sendto d6"><svg class="ic" style="color:var(--g)"><use href="#i-m"/></svg>Ready to send in Outlook</div>
+      </div>
+      <div class="ln"><table class="t"><thead><tr><th>PR No.</th><th>Item</th><th class="n">Qty</th><th>PO No.</th><th class="n">Received</th><th class="hp">Invoice</th><th>Status</th></tr></thead><tbody><tr><td data-from="2"><span>PR-019</span></td><td data-from="2"><span>Item 14</span></td><td class="n" data-from="2"><span>20</span></td><td data-from="4"><span>PO-1026</span></td><td class="n" data-from="5"><span>20</span></td><td class="hp" data-from="5"><span class="lk2">INV-5031</span></td><td data-from="2"><span id="jst"></span></td></tr></tbody></table></div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="problem">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Purchasing lived in PDFs, emails and memory.</h2>
-      <p>With many projects running at once, nobody could quickly answer “Has this been ordered? Has it arrived? Where’s the invoice?” I built the tool to answer all three in seconds.</p>
-    </div>
-    <div class="ba stagger">
-      <div class="ba-card before">
-        <h3><span class="tag" style="background:var(--bad-soft);color:var(--bad)">BEFORE</span> Manual tracking</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Purchase requests typed by hand from PDFs, line by line</li>
-          <li><svg aria-hidden="true"><use href="#i-x"/></svg>No single view of what is ordered, partial or still waiting</li>
-          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Invoices filed in folders with no link back to the order</li>
-          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Status updates collected by phone and chat every morning</li>
-        </ul>
-      </div>
-      <div class="ba-card after">
-        <h3><span class="tag" style="background:var(--ok-soft);color:var(--ok)">AFTER</span> Supply Chain Control</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>One click imports new PRs and POs straight from their PDFs</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every line shows its status, balance, deadline and owner</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Invoice numbers become clickable links to the right PDF</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Daily status reports are built as PDFs and emailed automatically</li>
-        </ul>
-      </div>
-    </div>
+<div class="gap" style="--n:4"></div>
+<section id="workbook" aria-labelledby="h-w">
+  <div class="r"><div class="c qh pad" data-sel data-fx="Select a cell to read it here"><h2 id="h-w">Try the workbook</h2><p class="lead" style="margin-top:18px">A web recreation of the Dashboard, Supply Chain Master and PO Tracker. Search by job, PR, PO, item or supplier, the way it works in Excel. Every name, item and price is a placeholder.</p></div></div>
+  <div class="wb">
+    <div class="wt" role="tablist" aria-label="Workbook sheets" id="wt"><button role="tab" type="button" id="wt-dash" aria-controls="s-dash" aria-selected="true">Dashboard</button><button role="tab" type="button" id="wt-scm" aria-controls="s-scm" aria-selected="false" tabindex="-1">Supply Chain Master</button><button role="tab" type="button" id="wt-po" aria-controls="s-po" aria-selected="false" tabindex="-1">PO Tracker</button></div>
+    <p class="wfx" id="wfx" aria-hidden="true">Tap a cell in a sheet to read it here.</p>
+    <div id="s-dash" role="tabpanel" aria-labelledby="wt-dash" class="dash"></div>
+    <div id="s-scm" role="tabpanel" aria-labelledby="wt-scm" hidden></div>
+    <div id="s-po" role="tabpanel" aria-labelledby="wt-po" hidden></div>
   </div>
 </section>
 
-<section id="workflow">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>From request to closed order, end to end.</h2>
-      <p>Each stage feeds the next automatically. Data is entered once, then reused everywhere it’s needed.</p>
-    </div>
-    <div class="flow stagger" id="flow">
-      <div class="flow-line"><i></i></div>
-      <div class="step"><div class="step-n">1</div><h4>PR received</h4><p>Engineers raise purchase requests as PDFs in a shared folder.</p></div>
-      <div class="step"><div class="step-n">2</div><h4>Auto-import</h4><p>VBA reads each PDF, parses items, quantities and job numbers, and spots revisions.</p></div>
-      <div class="step"><div class="step-n">3</div><h4>Supply Chain Master</h4><p>Lines are tracked by PR with ordered qty, balance, deadline and owner.</p></div>
-      <div class="step"><div class="step-n">4</div><h4>PO Tracker</h4><p>Issued POs are imported and matched back to their PR lines.</p></div>
-      <div class="step"><div class="step-n">5</div><h4>Receive &amp; invoice</h4><p>Received quantities sync back, and invoices are linked and dated.</p></div>
-      <div class="step"><div class="step-n">6</div><h4>Close &amp; report</h4><p>Completed PRs move to the archive, and the dashboard and reports refresh.</p></div>
-    </div>
-  </div>
+<div class="gap" style="--n:4"></div>
+<section id="macros" aria-labelledby="h-m">
+  <div class="r"><div class="c qh pad"><h2 id="h-m">Six macros that replace manual work</h2><p class="lead" style="margin-top:18px">Buttons on each sheet run VBA macros I wrote. Each one takes over a repetitive task.</p></div></div>
+  <div class="mac" data-sel data-fx="modImport, 1,300 lines"><div class="m1"><h3>PDF import</h3><p>Extracts text from PR and PO PDFs, parses headers and item tables, assigns lines to jobs and flags revised documents.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="sh"><u class="hl" style="--i:0">PR-019, Job 104</u><u class="hl" style="--i:1">Item 14, 20 Nos</u><u class="hl" style="--i:2">Item 15, 10 Mtr</u></div><svg class="ic ar"><use href="#i-ar"/></svg><div class="cells"><div class="ap" style="--i:2"><span>PR-019</span><span>Item 14</span><span>20</span><span>Job 104</span></div><div class="ap" style="--i:4"><span>PR-019</span><span>Item 15</span><span>10</span><span>Job 104</span></div></div></div></div></div>
+  <div class="mac" data-sel data-fx="modLinkLines, 684 lines"><div class="m1"><h3>Invoice linking</h3><p>Finds the right invoice PDF in each supplier's folder, scores possible matches, and turns the invoice number into a link.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="stack2"><div class="cand w" style="--i:0"><span>INV-5031.pdf</span><i style="width:96%"></i><span>96</span></div><div class="cand" style="--i:1"><span>INV-5013.pdf</span><i style="width:41%"></i><span>41</span></div><div class="cand" style="--i:2"><span>INV-5301.pdf</span><i style="width:28%"></i><span>28</span></div></div></div></div></div>
+  <div class="mac" data-sel data-fx="modPOSync, 639 lines"><div class="m1"><h3>Receipt sync</h3><p>Matches PO lines to PR lines by item codes, sizes and words, then pushes received quantities and prices back to the master.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="cells" style="flex:1 1 100%"><div class="ap" style="--i:0"><span>PO line: <i class="tok" style="font-style:normal">ITEM-14</i><i class="tok" style="font-style:normal">BLACK</i><i class="tok" style="font-style:normal">25MM</i> 20 received</span></div><div class="ap" style="--i:3"><span>PR line: <i class="tok" style="font-style:normal">Item 14</i>, <i class="tok" style="font-style:normal">25 mm</i>, <i class="tok" style="font-style:normal">black</i> 20 received</span></div></div></div></div></div>
+  <div class="mac" data-sel data-fx="modPdfPages, 196 lines"><div class="m1"><h3>Emailed PDF reports</h3><p>Builds paginated daily status, open PO and invoice pending reports, and opens them ready to send in Outlook.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="mini ap" style="--i:0">Daily status<i></i><i></i><i></i><i></i></div><div class="mini ap" style="--i:1">Open POs<i></i><i></i><i></i><i></i></div><div class="mini ap" style="--i:2">Invoices pending<i></i><i></i><i></i></div><svg class="ic ar"><use href="#i-ar"/></svg><svg class="ic ap" style="--i:4;width:64px;height:64px;color:var(--g);stroke-width:1.3"><use href="#i-m"/></svg></div></div></div>
+  <div class="mac" data-sel data-fx="modSearch, 234 lines"><div class="m1"><h3>Instant search</h3><p>A search bar on each sheet filters by job, PR, PO, item or person, and understands short and full job number formats.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="cells" style="flex:0 1 190px"><div><span style="font-weight:650">104<i class="car" style="height:17px;vertical-align:-3px"></i></span></div></div><svg class="ic ar"><use href="#i-ar"/></svg><div class="cells"><div class="ap" style="--i:1"><span class="hl" style="--i:2">Job 104</span><span>PR-019</span><span>Item 14</span></div><div class="ap" style="--i:2"><span class="hl" style="--i:3">Job 104</span><span>PR-011</span><span>Item 37</span></div></div></div></div></div>
+  <div class="mac" data-sel data-fx="Module1, 1,263 lines"><div class="m1"><h3>Auto-archive and backups</h3><p>Moves fully received PRs to Closed PR, and saves a timestamped backup before every structural change.</p></div><div class="m2"><div class="v" aria-hidden="true"><div class="cells"><div><span>PR-016</span><span><i class="st RECEIVED" style="font-style:normal">RECEIVED</i></span></div></div><svg class="ic ar"><use href="#i-ar"/></svg><div class="stack2"><div class="cand ap" style="--i:2;grid-template-columns:1fr auto"><span>Closed PR</span><b>PR-016</b></div><div class="cand ap" style="--i:4;grid-template-columns:1fr auto"><span>Backup saved</span><b>25-Oct 08:15</b></div></div></div></div></div>
 </section>
 
-<section class="alt" id="demo">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Try the three main views.</h2>
-      <p>This is a faithful web recreation of the workbook’s Dashboard, Supply Chain Master and PO Tracker. Search works the way it does in Excel: type a job, PR, PO, item or supplier.</p>
-    </div>
-
-    <div class="tabs reveal" role="tablist" aria-label="Workbook views" id="tabs">
-      <span class="tab-ink" id="ink"></span>
-      <button class="tab" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="true"><svg aria-hidden="true"><use href="#i-chart"/></svg>Dashboard</button>
-      <button class="tab" role="tab" id="t-scm" aria-controls="p-scm" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-list"/></svg>Supply Chain Master</button>
-      <button class="tab" role="tab" id="t-po" aria-controls="p-po" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-cart"/></svg>PO Tracker</button>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-dash" aria-labelledby="t-dash">
-      <div class="kpis" id="kpis"></div>
-      <div class="charts">
-        <div class="chart-card"><h4>Lines by status <span>PR lines</span></h4><div class="chart-box"><canvas id="c1" aria-label="Doughnut chart of purchase request lines by status"></canvas></div></div>
-        <div class="chart-card"><h4>Open lines by person <span>who owns what</span></h4><div class="chart-box"><canvas id="c2" aria-label="Bar chart of open lines per responsible person"></canvas></div></div>
-        <div class="chart-card"><h4>New PRs per week <span>last 8 weeks</span></h4><div class="chart-box"><canvas id="c3" aria-label="Line chart of new purchase requests per week"></canvas></div></div>
-        <div class="chart-card"><h4>Open POs by supplier <span>top 6</span></h4><div class="chart-box"><canvas id="c4" aria-label="Bar chart of open purchase orders by supplier"></canvas></div></div>
-      </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-scm" aria-labelledby="t-scm" hidden>
-      <div class="toolbar">
-        <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><label for="q-scm">Search purchase requests</label><input id="q-scm" type="search" placeholder="Type a job (Job 104), PR (PR-012), item or person…" autocomplete="off"></div>
-        <div class="chips" id="f-scm" role="group" aria-label="Filter by status">
-          <button class="chip" aria-pressed="true" data-v="ALL">All</button>
-          <button class="chip" aria-pressed="false" data-v="NOT ORDERED">Not ordered</button>
-          <button class="chip" aria-pressed="false" data-v="PARTIAL">Partial</button>
-          <button class="chip" aria-pressed="false" data-v="ORDERED">Ordered</button>
-          <button class="chip" aria-pressed="false" data-v="RECEIVED">Received</button>
-        </div>
-        <span class="count" id="n-scm" aria-live="polite"></span>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>PR No.</th><th>PR Date</th><th>Job No.</th><th>Item Description</th><th>Qty</th><th>Unit</th><th>Ordered</th><th>Balance</th><th>Deadline</th><th>Responsible</th><th>Status</th><th>PO No.</th><th>Supplier</th></tr></thead>
-        <tbody id="b-scm"></tbody>
-      </table></div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-po" aria-labelledby="t-po" hidden>
-      <div class="toolbar">
-        <div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><label for="q-po">Search purchase orders</label><input id="q-po" type="search" placeholder="Type a PO (PO-1012), supplier, job or item…" autocomplete="off"></div>
-        <div class="chips" id="f-po" role="group" aria-label="Filter by status">
-          <button class="chip" aria-pressed="true" data-v="ALL">All</button>
-          <button class="chip" aria-pressed="false" data-v="OPEN">Open</button>
-          <button class="chip" aria-pressed="false" data-v="PARTIAL">Partial</button>
-          <button class="chip" aria-pressed="false" data-v="RECEIVED">Received</button>
-        </div>
-        <span class="count" id="n-po" aria-live="polite"></span>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>PO No.</th><th>PO Date</th><th>Supplier</th><th>Item Description</th><th>Qty</th><th>Unit</th><th>Received</th><th>Balance</th><th>Delivery</th><th>Job No.</th><th>Status</th><th>Invoice No.</th><th>Unit Price</th><th>Total (SAR)</th></tr></thead>
-        <tbody id="b-po"></tbody>
-      </table></div>
-    </div>
-    <p class="demo-note"><svg aria-hidden="true"><use href="#i-info"/></svg>All names, items, job numbers and prices here are generated placeholders, not real company data.</p>
-  </div>
-</section>
-
-<section id="automation">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Automation that saves hours every week.</h2>
-      <p>Buttons on each sheet run VBA macros I wrote. Each one replaces a repetitive manual task.</p>
-    </div>
-    <div class="features stagger">
-      <div class="feat"><div class="feat-ic"><svg aria-hidden="true"><use href="#i-file"/></svg></div><h3>PDF import</h3><p>Extracts text from PR and PO PDFs, parses headers and item tables, assigns lines to jobs and flags revised documents. <code>modImport</code></p></div>
-      <div class="feat"><div class="feat-ic"><svg aria-hidden="true"><use href="#i-link"/></svg></div><h3>Invoice linking</h3><p>Finds the right invoice PDF in each supplier's folder, scores possible matches, and turns the invoice number into a link. <code>modLinkLines</code></p></div>
-      <div class="feat"><div class="feat-ic"><svg aria-hidden="true"><use href="#i-sync"/></svg></div><h3>Receipt sync</h3><p>Matches PO lines to PR lines by item codes, sizes and words, then pushes received quantities and prices back to the master. <code>modPOSync</code></p></div>
-      <div class="feat"><div class="feat-ic"><svg aria-hidden="true"><use href="#i-mail"/></svg></div><h3>Emailed PDF reports</h3><p>Builds paginated daily status, open PO and invoice pending reports, and opens them ready to send in Outlook. <code>modPdfPages</code></p></div>
-      <div class="feat"><div class="feat-ic"><svg aria-hidden="true"><use href="#i-search"/></svg></div><h3>Instant search</h3><p>A search bar on each sheet filters by job, PR, PO, item or person, and understands short and full job number formats. <code>modSearch</code></p></div>
-      <div class="feat"><div class="feat-ic"><svg aria-hidden="true"><use href="#i-archive"/></svg></div><h3>Auto-archive &amp; backups</h3><p>Moves fully received PRs to Closed PR, and saves a timestamped backup before every structural change. <code>Module1</code></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="code">
-  <div class="wrap code-grid">
-    <div class="reveal">
-      <h2>Clean, modular VBA.</h2>
-      <p style="color:var(--fg-soft)">The logic is split into focused modules: import, sync, linking, reporting, layout and search. Each one finds columns by header name, so the sheets can change without breaking anything.</p>
-      <pre class="code" aria-label="Simplified VBA example"><span class="c">' Simplified: find a column by its header, not a fixed letter</span>
-<span class="k">Function</span> <span class="f">ColOf</span>(ws <span class="k">As</span> Worksheet, header <span class="k">As String</span>) <span class="k">As Long</span>
+<div class="gap" style="--n:4"></div>
+<section id="code" aria-labelledby="h-c">
+  <div class="r"><div class="c qh pad" data-sel data-fx="16 modules, 6,000+ lines of VBA"><h2 id="h-c">Clean, modular VBA</h2><p class="lead" style="margin-top:18px">The logic is split into focused modules: import, sync, linking, reporting, layout and search. Each one finds columns by header name, so the sheets can change without breaking anything.</p></div></div>
+  <div class="r" style="border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)"><pre class="code" tabindex="0" role="region" aria-label="VBA example"><span class="cm">' Simplified: find a column by its header, not a fixed letter</span>
+<span class="k">Function</span> ColOf(ws <span class="k">As</span> Worksheet, header <span class="k">As String</span>) <span class="k">As Long</span>
     <span class="k">Dim</span> c <span class="k">As</span> Range
-    <span class="k">Set</span> c = ws.Rows(<span class="f">HeaderRow</span>(ws)).Find(header, _
+    <span class="k">Set</span> c = ws.Rows(HeaderRow(ws)).Find(header, _
             LookAt:=xlWhole, MatchCase:=<span class="k">False</span>)
     <span class="k">If Not</span> c <span class="k">Is Nothing Then</span> ColOf = c.Column
 <span class="k">End Function</span>
 
-<span class="c">' Status of a PR line from ordered vs. received qty</span>
+<span class="cm">' Status of a PR line from ordered vs. received qty</span>
 status = IIf(recv >= qty, <span class="s">"RECEIVED"</span>, _
          IIf(recv > 0, <span class="s">"PARTIAL"</span>, _
          IIf(ordered > 0, <span class="s">"ORDERED"</span>, <span class="s">"NOT ORDERED"</span>)))</pre>
-    </div>
-    <div class="reveal" id="mods">
-      <h3 style="margin:0 0 12px">Modules by size</h3>
-      <div class="modules">
-        <div class="mod"><div style="flex:1">modImport<div class="barx"><i style="--w:1"></i></div></div><span>1,300</span></div>
-        <div class="mod"><div style="flex:1">Module1 (reports)<div class="barx"><i style="--w:.97"></i></div></div><span>1,263</span></div>
-        <div class="mod"><div style="flex:1">modLinkLines<div class="barx"><i style="--w:.53"></i></div></div><span>684</span></div>
-        <div class="mod"><div style="flex:1">modPOSync<div class="barx"><i style="--w:.49"></i></div></div><span>639</span></div>
-        <div class="mod"><div style="flex:1">POTracker<div class="barx"><i style="--w:.46"></i></div></div><span>593</span></div>
-        <div class="mod"><div style="flex:1">modSearch<div class="barx"><i style="--w:.18"></i></div></div><span>234</span></div>
-        <div class="mod"><div style="flex:1">modButtons<div class="barx"><i style="--w:.18"></i></div></div><span>233</span></div>
-        <div class="mod"><div style="flex:1">modDataFix<div class="barx"><i style="--w:.15"></i></div></div><span>199</span></div>
-        <div class="mod"><div style="flex:1">modInvoice<div class="barx"><i style="--w:.15"></i></div></div><span>198</span></div>
-        <div class="mod"><div style="flex:1">modUpdate<div class="barx"><i style="--w:.15"></i></div></div><span>197</span></div>
-        <div class="mod"><div style="flex:1">modPdfPages<div class="barx"><i style="--w:.15"></i></div></div><span>196</span></div>
-        <div class="mod"><div style="flex:1">modTrkBlock<div class="barx"><i style="--w:.14"></i></div></div><span>176</span></div>
-      </div>
-    </div>
-  </div>
+    <div class="mods"><table class="t"><thead><tr><th scope="col">Module</th><th scope="col">Lines</th></tr></thead><tbody id="mods"></tbody></table></div></div>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>What this project shows.</h2>
-    </div>
-    <div class="skills stagger">
-      <span class="skill">Procurement process design</span><span class="skill">Purchase requisition &amp; PO control</span><span class="skill">Material requirements planning</span><span class="skill">VBA automation</span><span class="skill">PDF data extraction</span><span class="skill">Fuzzy matching &amp; data cleansing</span><span class="skill">Dashboard design</span><span class="skill">Excel dynamic arrays</span><span class="skill">Reporting automation</span><span class="skill">Process improvement</span><span class="skill">Stakeholder reporting</span>
-    </div>
-  </div>
+<div class="gap" style="--n:3"></div>
+<section aria-labelledby="h-s">
+  <div class="r"><div class="c qh pad"><h2 id="h-s">What this project shows</h2></div></div>
+  <div class="r"><ul class="sk"><li>Procurement process design</li><li>Purchase requisition and PO control</li><li>Material requirements planning</li><li>VBA automation</li><li>PDF data extraction</li><li>Fuzzy matching and data cleansing</li><li>Dashboard design</li><li>Excel dynamic arrays</li><li>Reporting automation</li><li>Process improvement</li><li>Stakeholder reporting</li><li aria-hidden="true"></li></ul></div>
+  <div class="gap" style="--n:3"></div>
+  <div class="r"><div class="c end2" data-sel data-fx="Osama Sunaallah"><p>Osama Sunaallah<br><span>Industrial Engineer, Supply Chain and Planning</span></p><a class="btn" href="https://www.linkedin.com/in/osamasunaallah" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn b2" href="https://osamasunaallah.github.io/Portfolio/">See my other projects</a></div>
+  <footer class="c foot">This page is a portfolio recreation. Company names, suppliers, people, items, job numbers and prices are replaced with placeholders such as Item 1, PR-001 and Supplier A. &copy; 2026 Osama Sunaallah</footer></div>
 </section>
+</div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="disclaimer"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><b>Confidentiality.</b> This page is a portfolio recreation. Company names, suppliers, people, items, job numbers and prices are replaced with placeholders such as “Item 1”, “PR-001” and “Supplier A”.</span></div>
-    <div class="foot">
-      <span>© 2026 Osama Sunaallah · Industrial Engineer, Supply Chain &amp; Planning</span>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/osamasunaallah" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg>Connect on LinkedIn</a>
-    </div>
-  </div>
-</footer>
-
+<nav class="tabs" id="tabs" aria-label="Sections"><a href="#overview">Overview</a><a href="#questions">Questions</a><a href="#line">One line</a><a href="#workbook">Workbook</a><a href="#macros">Macros</a><a href="#code">Code</a><a class="end" href="https://www.linkedin.com/in/osamasunaallah" target="_blank" rel="noopener">LinkedIn</a></nav>
 <script>
-(()=>{
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(() => {
+const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
+const calm = matchMedia("(prefers-reduced-motion: reduce)"), small = matchMedia("(max-width:820px)"), fmt = n => Math.round(n).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const st = s => `<span class="st ${s.split(" ")[0]}">${s}</span>`, wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* theme */
-const root=document.documentElement, themeBtn=document.getElementById('themeBtn');
-const isDark=()=>root.dataset.theme? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-const setIcon=()=>themeBtn.innerHTML=`<svg aria-hidden="true"><use href="#i-${isDark()?'sun':'moon'}"/></svg>`;
-try{const t=localStorage.getItem('scc-theme'); if(t) root.dataset.theme=t;}catch(e){}
-setIcon();
-themeBtn.addEventListener('click',()=>{const go=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('scc-theme',root.dataset.theme)}catch(e){};setIcon();drawCharts();};document.startViewTransition?document.startViewTransition(go):go()});
+const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+const icon = () => $("theme").innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-${dark() ? "sun" : "moon"}"/></svg>`;
+icon();
+$("theme").onclick = () => { const f = () => { root.dataset.theme = dark() ? "light" : "dark"; try { localStorage.setItem("scc-theme", root.dataset.theme); } catch (e) {} icon(); }; document.startViewTransition && !calm.matches ? document.startViewTransition(f) : f(); };
 
-/* nav */
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
-const links=[...document.querySelectorAll('.nav-links a')];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-links.forEach(a=>{const s=document.querySelector(a.getAttribute('href')); if(s) spy.observe(s)});
+/* ---------- the sheet: row numbers, the selection frame, formula bar and tabs ---------- */
+const sheet = $("sheet"), sel = $("sel"), R = 28, targets = $$("[data-sel]"), cols = $$("#cols span"), secs = $$("section[id]"), tabs = $$("#tabs a[href^='#']");
+let spots = [], cur = -1, demoFx = "";
+function measure() {
+  $$(".r, .mac").forEach(e => { e.style.minHeight = ""; });
+  if (!small.matches) { const hs = $$(".r:not(.jr), .mac").map(e => [e, e.offsetHeight]); hs.forEach(([e, h]) => e.style.minHeight = Math.ceil(h / R) * R + "px"); }
+  $("stage").style.setProperty("--fit", small.matches ? "99px" : $("stage").clientHeight / 25.6 + "px");
+  const H = sheet.offsetHeight, n = Math.ceil(H / R); if ($("ntxt").dataset.n !== String(n)) { $("ntxt").dataset.n = n; $("ntxt").textContent = Array.from({length: n}, (_, i) => i + 1).join("\n"); }
+  const o = sheet.getBoundingClientRect(); spots = targets.map(t => { const r = t.getBoundingClientRect(); return {x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height, fx: t.dataset.fx}; });
+  cur = -1; follow();
+}
+function bar(name, text) { $("nb").textContent = name; $("fx").textContent = small.matches ? "Supply Chain Control" : text; if (demoFx) $("wfx").textContent = text; }
+function place(i) {
+  if (i === cur || !spots[i]) return; cur = i; const s = spots[i], W = sheet.offsetWidth / 12, w = Math.min(s.w, sheet.offsetWidth - s.x - 5), a = Math.round(s.x / W), b = Math.round((s.x + s.w) / W);
+  sel.style.cssText = `width:${w}px;height:${s.h + 1}px;transform:translate(${s.x}px,${s.y}px)`;
+  $("nband").style.cssText = `height:${s.h}px;transform:translateY(${s.y}px)`;
+  cols.forEach((c, k) => c.classList.toggle("on", k >= a && k < b));
+  if (!demoFx) bar(small.matches ? "fx" : "ABCDEFGHIJKL"[Math.min(11, a)] + (Math.round(s.y / R) + 1), s.fx);
+}
+function follow() {
+  const y = scrollY + innerHeight * .45 - sheet.offsetTop; let best = 0, d = 1e9;
+  spots.forEach((s, i) => { const k = y < s.y ? s.y - y : y > s.y + s.h ? y - s.y - s.h : 0; if (k < d) { d = k; best = i; } }); place(best);
+  let on = secs[0].id; secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .5) on = s.id; });
+  tabs.forEach(t => { const v = t.getAttribute("href") === "#" + on; if (v !== t.hasAttribute("aria-current")) { v ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"); if (v && small.matches) t.parentElement.scrollTo({left: t.offsetLeft - 80, behavior: "smooth"}); } });
+  if (on !== "workbook" && demoFx) { demoFx = ""; cur = -1; place(best); }
+}
+let tick = 0; addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; follow(); }); }, {passive: true});
+let mt; new ResizeObserver(() => { clearTimeout(mt); mt = setTimeout(measure, 80); }).observe(sheet);
+measure(); document.fonts && document.fonts.ready.then(measure);
 
-/* counters */
-const fmt=n=>n.toLocaleString('en-US');
-function count(el){const end=+el.dataset.count,suf=el.dataset.suffix||'';if(reduce||el.closest('.hero')){/* 26.11.2026: hero numbers are final on arrival */el.textContent=fmt(end)+suf;return}
-  const t0=performance.now(),d=1400;const step=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,4);el.textContent=fmt(Math.round(end*e))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
+/* ---------- 3D import: lines leave the PDFs and land in their cells ---------- */
+const RUNS = [
+  {pr: "PR-019", job: "Job 104", po: "PO-1026", sup: "Supplier C", inv: "INV-5031", it: [["Item 14", 20, "Nos", 20], ["Item 15", 10, "Mtr", 10], ["Item 16", 4, "Set", 2]]},
+  {pr: "PR-020", job: "Job 101", po: "PO-1027", sup: "Supplier F", inv: "INV-5044", it: [["Item 17", 50, "Mtr", 50], ["Item 18", 2, "Box", 2], ["Item 19", 12, "Nos", 12]]},
+  {pr: "PR-021", job: "Job 106", po: "PO-1028", sup: "Supplier A", inv: "INV-5052", it: [["Item 20", 5, "Set", 5], ["Item 21", 25, "Nos", 10], ["Item 22", 1, "Nos", 1]]}];
+let past = [["PR-017", "Item 11", 12, "PO-1024", "Supplier B", 12, "INV-5012"], ["PR-018", "Item 12", 5, "PO-1025", "Supplier H", 5, "INV-5020"], ["PR-018", "Item 13", 2, "PO-1025", "Supplier H", 2, "INV-5020"]];
+const plane = $("plane"), body = plane.querySelector("tbody"), docs = $$(".pdf", plane), KEY = ["pr", 0, 1, "po", "sup", 3, "inv"];
+const stat = (r, q) => r >= q ? "RECEIVED" : r > 0 ? "PARTIAL" : "OPEN", NC = ["", "", "n", "", "hp", "n", "hp"];
+const line = (c, s, cls = "") => `<tr class="${cls}">${c.map((v, i) => `<td class="${NC[i]}"><span>${v}</span></td>`).join("")}<td class="sx">${s}</td></tr>`;
+function setScene(run) {
+  body.innerHTML = past.slice(-1).map(r => line(r, st(stat(r[5], r[2])))).join("") + run.it.map(i => line([run.pr, i[0], i[1], run.po, run.sup, i[3], run.inv], "", "new")).join("");
+  const li = [i => [i[0], i[1] + " " + i[2]], i => [i[0], i[1]], i => [i[0], i[3]]];
+  docs.forEach((d, k) => { d.querySelector(".dn").textContent = [`${run.pr}, ${run.job}`, `${run.po}, ${run.sup}`, `${run.inv}, ${run.sup}`][k]; d.querySelector("ul").innerHTML = run.it.map(i => `<li><span>${li[k](i)[0]}</span><span>${li[k](i)[1]}</span></li>`).join(""); });
+}
+let runNo = 0, busy = false;
+function fly(doc, li, td) {                         // a chip falls from the standing page onto the flat sheet
+  const chip = document.createElement("div"); chip.className = "fly"; chip.textContent = td.textContent; plane.append(chip);
+  const x0 = doc.offsetLeft + li.offsetLeft, z0 = doc.offsetHeight - li.offsetTop - li.offsetHeight, tb = body.parentElement, x1 = td.offsetLeft, y1 = tb.offsetTop + td.offsetTop + td.offsetHeight - chip.offsetHeight - 2, y0 = -chip.offsetHeight;
+  return chip.animate([{transform: `translate3d(${x0}px,${y0}px,${z0}px) rotateX(-57deg)`, opacity: 0}, {opacity: 1, offset: .12}, {transform: `translate3d(${(x0 + x1) / 2}px,${y1 * .55}px,${z0 * .8}px) rotateX(-50deg)`, offset: .5}, {transform: `translate3d(${x1}px,${y1}px,1px) rotateX(0deg)`, opacity: 1}], {duration: 560, easing: "cubic-bezier(.45,0,.25,1)"}).finished.then(() => { chip.remove(); td.classList.add("in"); });
+}
+async function importRun() {
+  if (busy) return; busy = true; const run = RUNS[runNo % RUNS.length]; setScene(run);
+  const rows = $$("tr.new", body), end = () => { runNo++; past = [...past, ...run.it.map(i => [run.pr, i[0], i[1], run.po, run.sup, i[3], run.inv])].slice(-3); busy = false; $("imp").disabled = false; $("imp").textContent = "Import the next request"; };
+  if (calm.matches) { rows.forEach((r, k) => { $$("td", r).forEach(t => t.classList.add("in")); r.querySelector(".sx").innerHTML = st(stat(run.it[k][3], run.it[k][1])); }); end(); return; }
+  $("imp").disabled = true; $("imp").textContent = "Importing...";
+  for (let k = 0; k < 3; k++) {
+    const d = docs[k], lis = $$("li", d), cs = [[0, 1, 2], [3, 4], [5, 6]][k]; d.classList.add("on");
+    d.querySelector(".scan").animate([{transform: "translateY(0)"}, {transform: `translateY(${d.offsetHeight - 3}px)`}], {duration: 460, easing: "ease-in-out"}); await wait(190);
+    const jobs = [];
+    for (let r = 0; r < 3; r++) { lis[r].classList.add("rd"); cs.forEach((c, n) => { const td = rows[r].cells[c]; if (td.offsetWidth) jobs.push(wait(n * 60).then(() => fly(d, lis[r], td))); }); await wait(80); }
+    await Promise.all(jobs); d.classList.remove("on");
+    rows.forEach((r, i) => r.querySelector(".sx").innerHTML = st(k === 0 ? "NOT ORDERED" : k === 1 ? "ORDERED" : stat(run.it[i][3], run.it[i][1]))); await wait(170);
+  }
+  lisOff(); end();
+}
+const lisOff = () => $$(".pdf li.rd").forEach(l => l.classList.remove("rd"));
+setScene(RUNS[0]); $("imp").onclick = importRun; setTimeout(importRun, calm.matches ? 0 : 500);
 
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
-  if(el.classList.contains('stagger'))[...el.children].forEach((c,i)=>c.style.transitionDelay=(i*70)+'ms');
-  el.querySelectorAll('[data-count]').forEach(count);io.unobserve(el);}),{threshold:.15});
-document.querySelectorAll('.reveal,.stagger,#mods').forEach(el=>io.observe(el));
-document.querySelectorAll('.stack [data-count]').forEach(el=>setTimeout(()=>count(el),500));
+/* ---------- three questions ---------- */
+const QR = [["PR-019", "Item 14", 20, "PO-1026", 20, "INV-5031", "RECEIVED"], ["PR-020", "Item 18", 2, "PO-1027", 0, "", "ORDERED"], ["PR-020", "Item 19", 12, "", 0, "", "NOT ORDERED"], ["PR-021", "Item 21", 25, "PO-1028", 10, "INV-5052", "PARTIAL"]];
+const QA = [["Item 18", 1, 6, "Yes. It is on PO-1027, not received yet."], ["Item 21", 3, 4, "Partly. 10 of 25 have arrived on PO-1028."], ["PO-1026", 0, 5, "Here. INV-5031 opens the PDF."]];
+$("qa").tBodies[0].innerHTML = QR.map(r => `<tr>${r.map((v, i) => `<td class="${i === 2 || i === 4 ? "n" : i === 5 ? "hp" : ""}">${i === 6 ? st(v) : i === 5 && v ? `<span class="lk2">${v}</span>` : v}</td>`).join("")}</tr>`).join("");
+let qn = 0;
+async function ask(k) {
+  const me = ++qn, [t, row, col, say] = QA[k], rows = [...$("qa").tBodies[0].rows]; $$("#qs button").forEach((b, i) => b.setAttribute("aria-pressed", i === k)); rows.forEach(r => { r.classList.remove("off"); $$(".hit", r).forEach(c => c.classList.remove("hit")); }); $("say").textContent = "";
+  if (calm.matches) $("qt").textContent = t; else { $("qt").textContent = ""; for (const ch of t) { $("qt").textContent += ch; await wait(42); if (me !== qn) return; } await wait(160); if (me !== qn) return; }
+  rows.forEach((r, i) => r.classList.toggle("off", i !== row)); const c = small.matches && col === 5 ? 3 : col; rows[row].cells[c].classList.add("hit"); $("say").textContent = say;
+}
+$("qs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(+b.dataset.q); });
 
-/* ---------- demo data (placeholders) ---------- */
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const pick=a=>a[Math.floor(rnd()*a.length)];
-const people=['Engineer 1','Engineer 2','Engineer 3','Engineer 4'];
-const suppliers=['Supplier A','Supplier B','Supplier C','Supplier D','Supplier E','Supplier F','Supplier G','Supplier H'];
-const units=['Nos','Mtr','Set','Box','Roll'];
-const jobs=['Job 101','Job 102','Job 103','Job 104','Job 105','Job 106','General Project'];
-const today=new Date(2026,9,25);
-const d2s=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'2-digit'}).replace(/ /g,'-');
-const addD=(d,n)=>new Date(d.getTime()+n*864e5);
-let item=1;
-const prLines=[];
-for(let p=1;p<=18;p++){
-  const date=addD(today,-Math.floor(rnd()*55)-2),job=pick(jobs),who=pick(people),n=2+Math.floor(rnd()*4);
-  const age=(today-date)/864e5, deadline=addD(date,14+Math.floor(rnd()*20));
-  for(let i=0;i<n;i++){
-    const qty=[1,2,4,5,10,12,20,25,50][Math.floor(rnd()*9)];
-    let r=rnd(), st = age>35 ? (r<.8?'RECEIVED':'PARTIAL') : age>15 ? (r<.45?'RECEIVED':r<.7?'ORDERED':r<.85?'PARTIAL':'NOT ORDERED') : (r<.15?'RECEIVED':r<.45?'ORDERED':r<.6?'PARTIAL':'NOT ORDERED');
-    const ordered = st==='NOT ORDERED'?0 : st==='PARTIAL'?Math.max(1,Math.floor(qty/2)) : qty;
-    const recv = st==='RECEIVED'?qty : st==='PARTIAL'?Math.floor(ordered/2):0;
-    prLines.push({pr:'PR-'+String(p).padStart(3,'0'),date,job,item:'Item '+item++,qty,unit:pick(units),ordered,balance:qty-ordered,deadline,who,st,
-      po:st==='NOT ORDERED'?'':'PO-'+(1000+Math.ceil(p*1.4)),sup:st==='NOT ORDERED'?'':pick(suppliers),recv,price:Math.round((20+rnd()*900))});
+/* things that play once when they come into view */
+const seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; seen.unobserve(e.target); if (e.target.id === "qa") ask(0); else e.target.classList.add("play"); }), {threshold: .45});
+seen.observe($("qa")); $$(".mac").forEach(m => { seen.observe(m); m.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse" || calm.matches) return; m.classList.remove("play"); void m.offsetWidth; m.classList.add("play"); }); });
+
+/* ---------- one line, six steps ---------- */
+const jv = $("jv"), steps = $$("#steps li"), JST = ["", "", "NOT ORDERED", "NOT ORDERED", "ORDERED", "RECEIVED", "RECEIVED"];
+function step(n) { if (+jv.dataset.now === n) return; jv.dataset.now = jv.dataset.s = n; steps.forEach((l, i) => l.classList.toggle("on", i + 1 === n)); $$("[data-from]", jv).forEach(c => { c.classList.toggle("got", +c.dataset.from <= n); c.classList.toggle("fresh", +c.dataset.from === n); }); if (JST[n]) $("jst").innerHTML = st(JST[n]); }
+const jo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) step(steps.indexOf(e.target) + 1); }), {rootMargin: small.matches ? "-74% 0px -25% 0px" : "-50% 0px -49% 0px"}); steps.forEach(s => jo.observe(s)); step(1);
+
+/* ---------- the live workbook: placeholder data ---------- */
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
+const people = ["Engineer 1", "Engineer 2", "Engineer 3", "Engineer 4"], sups = "ABCDEFGH".split("").map(x => "Supplier " + x), units = ["Nos", "Mtr", "Set", "Box", "Roll"], jobs = ["Job 101", "Job 102", "Job 103", "Job 104", "Job 105", "Job 106", "General Project"];
+const today = new Date(2026, 9, 25), addD = (d, n) => new Date(d.getTime() + n * 864e5), d2s = d => `${String(d.getDate()).padStart(2, "0")}-${"JanFebMarAprMayJunJulAugSepOctNovDec".substr(d.getMonth() * 3, 3)}-${String(d.getFullYear()).slice(2)}`;
+let item = 1; const PR = [];
+for (let p = 1; p <= 18; p++) {
+  const date = addD(today, -Math.floor(rnd() * 55) - 2), job = pick(jobs), who = pick(people), n = 2 + Math.floor(rnd() * 4), age = (today - date) / 864e5, deadline = addD(date, 14 + Math.floor(rnd() * 20));
+  for (let i = 0; i < n; i++) {
+    const qty = [1, 2, 4, 5, 10, 12, 20, 25, 50][Math.floor(rnd() * 9)], r = rnd(), s = age > 35 ? (r < .8 ? "RECEIVED" : "PARTIAL") : age > 15 ? (r < .45 ? "RECEIVED" : r < .7 ? "ORDERED" : r < .85 ? "PARTIAL" : "NOT ORDERED") : (r < .15 ? "RECEIVED" : r < .45 ? "ORDERED" : r < .6 ? "PARTIAL" : "NOT ORDERED");
+    const ordered = s === "NOT ORDERED" ? 0 : s === "PARTIAL" ? Math.max(1, Math.floor(qty / 2)) : qty, recv = s === "RECEIVED" ? qty : s === "PARTIAL" ? Math.floor(ordered / 2) : 0;
+    PR.push({pr: "PR-" + String(p).padStart(3, "0"), date, job, item: "Item " + item++, qty, unit: pick(units), ordered, balance: qty - ordered, deadline, who, st: s, po: s === "NOT ORDERED" ? "" : "PO-" + (1000 + Math.ceil(p * 1.4)), sup: s === "NOT ORDERED" ? "" : pick(sups), recv, price: Math.round(20 + rnd() * 900)});
   }
 }
-const poLines=prLines.filter(l=>l.po).map(l=>{const st=l.recv>=l.ordered?'RECEIVED':l.recv>0?'PARTIAL':'OPEN';
-  return {po:l.po,date:addD(l.date,1+Math.floor(rnd()*4)),sup:l.sup,item:l.item,qty:l.ordered,unit:l.unit,recv:l.recv,balance:l.ordered-l.recv,
-  deliv:pick(['Ex-Stock','1 week','2 weeks','3-4 weeks']),job:l.job,st,inv:st==='OPEN'?'':'INV-'+(5000+Math.floor(rnd()*900)),price:l.price,total:Math.round(l.ordered*l.price*1.15)}});
-poLines.sort((a,b)=>a.po.localeCompare(b.po));
-prLines.sort((a,b)=>b.pr.localeCompare(a.pr));
+const PO = PR.filter(l => l.po).map(l => { const s = l.recv >= l.ordered ? "RECEIVED" : l.recv > 0 ? "PARTIAL" : "OPEN"; return {po: l.po, date: addD(l.date, 1 + Math.floor(rnd() * 4)), sup: l.sup, item: l.item, qty: l.ordered, unit: l.unit, recv: l.recv, balance: l.ordered - l.recv, deliv: pick(["Ex-Stock", "1 week", "2 weeks", "3-4 weeks"]), job: l.job, st: s, inv: s === "OPEN" ? "" : "INV-" + (5000 + Math.floor(rnd() * 900)), price: l.price, total: Math.round(l.ordered * l.price * 1.15)}; });
+PO.sort((a, b) => a.po.localeCompare(b.po)); PR.sort((a, b) => b.pr.localeCompare(a.pr));
 
-/* ---------- tables ---------- */
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const hl=(s,q)=>{s=esc(s);if(!q)return s;const i=s.toLowerCase().indexOf(q.toLowerCase());return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length)};
-const stc=s=>`<span class="st st-${s.replace(' ','-')}">${s}</span>`;
-function norm(q){q=q.trim();const m=q.match(/^(\d{3})$/);return m?'Job '+m[1]:q;}
-function render(kind){
-  const qEl=document.getElementById('q-'+kind),f=document.querySelector(`#f-${kind} [aria-pressed="true"]`).dataset.v,q=norm(qEl.value);
-  const rows=(kind==='scm'?prLines:poLines).filter(l=>(f==='ALL'||l.st===f)&&(!q||Object.values(l).some(v=>String(v instanceof Date?d2s(v):v).toLowerCase().includes(q.toLowerCase()))));
-  const body=document.getElementById('b-'+kind);let last='',html='';
-  rows.forEach((l,i)=>{const key=kind==='scm'?l.pr:l.po,first=key!==last;last=key;const dl=reduce?0:Math.min(i,14)*25;
-    html+= kind==='scm'
-      ? `<tr class="anim${first?' first':''}" style="animation-delay:${dl}ms"><td class="ref">${first?hl(l.pr,q):''}</td><td>${first?d2s(l.date):''}</td><td>${first?hl(l.job,q):''}</td><td>${hl(l.item,q)}</td><td class="num">${l.qty}</td><td>${l.unit}</td><td class="num">${l.ordered}</td><td class="num">${l.balance}</td><td>${d2s(l.deadline)}</td><td>${hl(l.who,q)}</td><td>${stc(l.st)}</td><td class="ref">${hl(l.po,q)}</td><td>${hl(l.sup,q)}</td></tr>`
-      : `<tr class="anim${first?' first':''}" style="animation-delay:${dl}ms"><td class="ref">${first?hl(l.po,q):''}</td><td>${first?d2s(l.date):''}</td><td>${first?hl(l.sup,q):''}</td><td>${hl(l.item,q)}</td><td class="num">${l.qty}</td><td>${l.unit}</td><td class="num">${l.recv}</td><td class="num">${l.balance}</td><td>${l.deliv}</td><td>${hl(l.job,q)}</td><td>${stc(l.st)}</td><td class="ref">${l.inv?`<a href="#demo" title="Opens the invoice PDF in the real workbook">${hl(l.inv,q)}</a>`:''}</td><td class="num">${fmt(l.price)}</td><td class="num">${fmt(l.total)}</td></tr>`;});
-  body.innerHTML=html||`<tr><td colspan="14" class="empty">No lines match "${esc(q)}". Try a job like 104 or a status chip.</td></tr>`;
-  const groups=new Set(rows.map(l=>kind==='scm'?l.pr:l.po)).size;
-  document.getElementById('n-'+kind).textContent=`${groups} ${kind==='scm'?'PRs':'POs'} · ${rows.length} lines`;
-}
-['scm','po'].forEach(k=>{
-  let t;document.getElementById('q-'+k).addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>render(k),120)});
-  document.getElementById('f-'+k).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
-    b.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render(k);});
-  render(k);
+const SH = {
+  scm: {data: PR, key: "pr", word: "PR", ask: "Search requests", f: ["All", "Not ordered", "Partial", "Ordered", "Received"], cols: [["PR No.", "pr", "g ref"], ["PR date", "date", "g"], ["Job No.", "job", "g"], ["Item description", "item"], ["Qty", "qty", "n"], ["Unit", "unit"], ["Ordered", "ordered", "n"], ["Balance", "balance", "n"], ["Deadline", "deadline"], ["Responsible", "who"], ["Status", "st"], ["PO No.", "po", "ref"], ["Supplier", "sup"]],
+    say: {balance: l => `${l.ordered} of ${l.qty} ordered, ${l.balance} still to order`, st: l => l.st === "NOT ORDERED" ? `Not ordered: no PO for these ${l.qty} yet` : `${l.st[0] + l.st.slice(1).toLowerCase()}: ${l.ordered} of ${l.qty} ordered, ${l.recv} received`, deadline: l => { const d = Math.round((l.deadline - today) / 864e5); return `${d2s(l.deadline)}, ${l.st === "RECEIVED" ? "already received" : d < 0 ? -d + " days late" : d + " days left"}`; }}},
+  po: {data: PO, key: "po", word: "PO", ask: "Search orders", f: ["All", "Open", "Partial", "Received"], cols: [["PO No.", "po", "g ref"], ["PO date", "date", "g"], ["Supplier", "sup", "g"], ["Item description", "item"], ["Qty", "qty", "n"], ["Unit", "unit"], ["Received", "recv", "n"], ["Balance", "balance", "n"], ["Delivery", "deliv"], ["Job No.", "job"], ["Status", "st"], ["Invoice No.", "inv", "ref"], ["Unit price", "price", "n"], ["Total (SAR)", "total", "n"]],
+    say: {balance: l => `${l.recv} of ${l.qty} received, ${l.balance} still to come`, st: l => `${l.st[0] + l.st.slice(1).toLowerCase()}: ${l.recv} of ${l.qty} received`, inv: l => l.inv ? `${l.inv}: a link to the invoice PDF in the real workbook` : "No invoice yet", total: l => `${l.qty} x ${fmt(l.price)} plus 15% VAT = SAR ${fmt(l.total)}`}}};
+const show = v => v instanceof Date ? d2s(v) : typeof v === "number" ? fmt(v) : v;
+const hl = (s, q) => { s = esc(s); if (!q) return s; const i = s.toLowerCase().indexOf(esc(q).toLowerCase()); return i < 0 ? s : s.slice(0, i) + "<mark>" + s.slice(i, i + esc(q).length) + "</mark>" + s.slice(i + esc(q).length); };
+const norm = q => { q = q.trim(); const m = q.match(/^(\d{3})$/); return m ? "Job " + m[1] : q; };      // a short job number works too
+Object.entries(SH).forEach(([k, S]) => {
+  $("s-" + k).innerHTML = `<div class="tb"><label class="find"><svg class="ic" aria-hidden="true"><use href="#i-s"/></svg><span class="vh">${S.ask}</span><input type="search" id="q-${k}" placeholder="${S.ask}, e.g. 104 or Supplier C" autocomplete="off" spellcheck="false"></label><div class="slc" role="group" aria-label="Status" id="f-${k}">${S.f.map((f, i) => `<button type="button" aria-pressed="${!i}" data-v="${i ? f.toUpperCase() : ""}">${f}</button>`).join("")}</div><span class="cnt" id="n-${k}" role="status"></span></div>` +
+    `<div class="sc" tabindex="-1" id="c-${k}"><table class="t"><thead><tr>${S.cols.map(c => `<th scope="col" class="${/\bn\b/.test(c[2] || "") ? "n" : ""}">${c[0]}</th>`).join("")}</tr></thead><tbody></tbody></table></div>`;
+  let t; $("q-" + k).addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => list(k), 110); });
+  $("f-" + k).addEventListener("click", e => { const b = e.target.closest("button"); if (b) { setF(k, b.dataset.v); list(k); } });
+  const tb = $("c-" + k).querySelector("tbody"), say = td => { const l = S.rows[td.parentElement.dataset.i]; if (!l) return; const c = S.cols[td.cellIndex], f = S.say[c[1]]; demoFx = 1; bar(small.matches ? "fx" : "ABCDEFGHIJKLMN"[td.cellIndex] + (td.parentElement.rowIndex + 1), `${l[S.key]}, ${l.item}. ${f ? f(l) : c[0] + ": " + (show(l[c[1]]) || "empty")}`); $$('[tabindex="0"]', tb).forEach(x => x.tabIndex = -1); td.tabIndex = 0; };
+  tb.addEventListener("focusin", e => { const td = e.target.closest("td"); if (td) say(td); });
+  tb.addEventListener("click", e => { const td = e.target.closest("td"); if (td) td.focus({preventScroll: true}); });
+  tb.addEventListener("keydown", e => {               // arrow keys walk through the cells, as in Excel
+    const td = e.target.closest("td"), M = {ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0], Enter: [1, 0]}[e.key]; if (!td || !M) return; e.preventDefault();
+    const r = td.parentElement.parentElement.rows[td.parentElement.sectionRowIndex + M[0]], n = r && r.cells[td.cellIndex + M[1]]; if (n) { n.focus({preventScroll: true}); n.scrollIntoView({block: "nearest", inline: "nearest"}); const box = $("c-" + k), a = n.getBoundingClientRect().top - box.getBoundingClientRect().top; if (a < 42) box.scrollTop -= 42 - a; }
+  });
+  list(k);
 });
-
-/* ---------- KPIs ---------- */
-const openPR=new Set(prLines.filter(l=>l.st!=='RECEIVED').map(l=>l.pr));
-const oldest=Math.max(...prLines.filter(l=>l.st!=='RECEIVED').map(l=>Math.round((today-l.date)/864e5)));
-const k=[['Open PRs',openPR.size,'var(--primary)'],['Open lines',prLines.filter(l=>l.st!=='RECEIVED').length,'var(--primary-2)'],['Not ordered',prLines.filter(l=>l.st==='NOT ORDERED').length,'var(--bad)'],['Oldest open PR (days)',oldest,'var(--accent)'],['Open POs',new Set(poLines.filter(l=>l.st!=='RECEIVED').map(l=>l.po)).size,'var(--ok)']];
-const kp=document.getElementById('kpis');kp.classList.add('stagger');
-kp.innerHTML=k.map(([t,v,c])=>`<div class="kpi" style="--c:${c}"><small>${t}</small><b data-count="${v}">0</b></div>`).join('');
-io.observe(kp);
-
-/* ---------- charts ---------- */
-const charts=[];
-const css=v=>getComputedStyle(root).getPropertyValue(v).trim();
-function drawCharts(){
-  if(!window.Chart)return;
-  charts.forEach(c=>c.destroy());charts.length=0;
-  const fg=css('--fg-soft'),grid=css('--border'),P=css('--primary'),P2=css('--primary-2'),A=css('--accent'),OK=css('--ok'),BAD=css('--bad'),W=css('--warn');
-  Chart.defaults.font.family='Fira Sans';Chart.defaults.color=fg;
-  const base={responsive:true,maintainAspectRatio:false,animation:reduce?false:{duration:1100,easing:'easeOutQuart'},plugins:{legend:{labels:{boxWidth:12,usePointStyle:true}},tooltip:{backgroundColor:'#16211A',padding:10,cornerRadius:8}}};
-  const sc={x:{grid:{display:false}},y:{grid:{color:grid},beginAtZero:true,ticks:{precision:0}}};
-  const sts=['NOT ORDERED','PARTIAL','ORDERED','RECEIVED'];
-  const [c1,c2,c3,c4]=['c1','c2','c3','c4'].map(id=>document.getElementById(id));
-  charts.push(new Chart(c1,{type:'doughnut',data:{labels:sts.map(s=>s[0]+s.slice(1).toLowerCase()),datasets:[{data:sts.map(s=>prLines.filter(l=>l.st===s).length),backgroundColor:[BAD,W,P2,OK],borderColor:css('--card'),borderWidth:3,hoverOffset:8}]},options:{...base,cutout:'64%',plugins:{...base.plugins,legend:{position:'right',labels:{boxWidth:12,usePointStyle:true}}}}}));
-  charts.push(new Chart(c2,{type:'bar',data:{labels:people,datasets:[{label:'Open lines',data:people.map(p=>prLines.filter(l=>l.who===p&&l.st!=='RECEIVED').length),backgroundColor:P,borderRadius:8,maxBarThickness:46}]},options:{...base,plugins:{...base.plugins,legend:{display:false}},scales:sc}}));
-  const weeks=[...Array(8)].map((_,i)=>addD(today,-7*(7-i)));
-  const prDates=[...new Map(prLines.map(l=>[l.pr,l.date])).values()];
-  charts.push(new Chart(c3,{type:'line',data:{labels:weeks.map(w=>w.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit'})),datasets:[{label:'New PRs',data:weeks.map(w=>prDates.filter(d=>d>=w&&d<addD(w,7)).length),borderColor:A,backgroundColor:A,fill:false,tension:.35,borderWidth:2.5,pointRadius:4,pointHoverRadius:7}]},options:{...base,plugins:{...base.plugins,legend:{display:false}},scales:sc}}));
-  const openBy=suppliers.map(s=>[s,new Set(poLines.filter(l=>l.sup===s&&l.st!=='RECEIVED').map(l=>l.po)).size]).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  charts.push(new Chart(c4,{type:'bar',data:{labels:openBy.map(x=>x[0]),datasets:[{label:'Open POs',data:openBy.map(x=>x[1]),backgroundColor:P,borderRadius:8,maxBarThickness:28}]},options:{...base,indexAxis:'y',plugins:{...base.plugins,legend:{display:false}},scales:{x:{grid:{color:grid},beginAtZero:true,ticks:{precision:0}},y:{grid:{display:false}}}}}));
+function setF(k, v) { $$("button", $("f-" + k)).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); }
+function list(k) {
+  const S = SH[k], v = $("f-" + k).querySelector('[aria-pressed="true"]').dataset.v, q = norm($("q-" + k).value), tb = $("c-" + k).querySelector("tbody");
+  S.rows = S.data.filter(l => (!v || l.st === v) && (!q || S.cols.some(c => String(show(l[c[1]])).toLowerCase().includes(q.toLowerCase())))); let last = "";
+  tb.innerHTML = S.rows.map((l, i) => { const first = l[S.key] !== last; last = l[S.key]; return `<tr data-i="${i}" class="${first ? "f" : ""}">${S.cols.map((c, n) => { const cl = c[2] || "", t = cl[0] === "g" && !first ? "" : c[1] === "st" ? st(l.st) : c[1] === "inv" && l.inv ? `<span class="lk2">${hl(l.inv, q)}</span>` : hl(show(l[c[1]]), q); return `<td class="${cl}" tabindex="${!i && !n ? 0 : -1}">${t}</td>`; }).join("")}</tr>`; }).join("") || `<tr><td class="none" colspan="${S.cols.length}">Nothing matches "${esc(q)}". Try a job like 104.</td></tr>`;
+  const g = new Set(S.rows.map(l => l[S.key])).size; $("n-" + k).textContent = `${g} ${S.word}${g === 1 ? "" : "s"}, ${S.rows.length} line${S.rows.length === 1 ? "" : "s"}`; $("c-" + k).scrollTop = 0;
 }
-const chartIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){drawCharts();chartIO.disconnect()}},{threshold:.2});
-chartIO.observe(document.getElementById('p-dash'));
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!root.dataset.theme)drawCharts()});
+const wt = $$("#wt button");
+function openSheet(k, focus) { wt.forEach(b => { const on = b.id === "wt-" + k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); $(b.getAttribute("aria-controls")).hidden = !on; }); demoFx = ""; }
+$("wt").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openSheet(b.id.slice(3)); });
+$("wt").addEventListener("keydown", e => { const i = wt.indexOf(document.activeElement), d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d && i >= 0) { e.preventDefault(); openSheet(wt[(i + d + wt.length) % wt.length].id.slice(3), true); } });
 
-/* ---------- tabs ---------- */
-const tabs=[...document.querySelectorAll('.tab')],ink=document.getElementById('ink');
-const moveInk=t=>{ink.style.width=t.offsetWidth+'px';ink.style.transform=`translateX(${t.offsetLeft-5}px)`;ink.style.left='5px'};
-function select(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
-  moveInk(t);if(focus)t.focus();if(t.id==='t-dash')drawCharts();}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t));
-  t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();select(tabs[(i+d+tabs.length)%tabs.length],true)}})});
-requestAnimationFrame(()=>moveInk(tabs[0]));addEventListener('resize',()=>moveInk(tabs.find(t=>t.getAttribute('aria-selected')==='true')));
+/* dashboard: every bar opens its lines in the other sheets */
+const STS = ["NOT ORDERED", "PARTIAL", "ORDERED", "RECEIVED"], nice = s => s[0] + s.slice(1).toLowerCase(), openL = PR.filter(l => l.st !== "RECEIVED"), uniq = a => new Set(a).size;
+const cntS = STS.map(s => PR.filter(l => l.st === s).length), mS = Math.max(...cntS), byP = people.map(p => [p, STS.slice(0, 3).map(s => openL.filter(l => l.who === p && l.st === s).length)]), mP = Math.max(...byP.map(b => b[1].reduce((a, c) => a + c, 0)));
+const byS = sups.map(s => [s, uniq(PO.filter(l => l.sup === s && l.st !== "RECEIVED").map(l => l.po))]).sort((a, b) => b[1] - a[1]).slice(0, 6), wks = Array.from({length: 8}, (_, i) => { const a = addD(today, -7 * (8 - i)), b = addD(a, 7); return [d2s(a).slice(0, 6), uniq(PR.filter(l => l.date >= a && l.date < b).map(l => l.pr))]; }), mW = Math.max(...wks.map(w => w[1]));
+$("s-dash").innerHTML = `<div class="kp">${[[uniq(openL.map(l => l.pr)), "Open PRs"], [openL.length, "Open lines"], [cntS[0], "Not ordered"], [Math.max(...openL.map(l => Math.round((today - l.date) / 864e5))), "Days, oldest open PR"], [uniq(PO.filter(l => l.st !== "RECEIVED").map(l => l.po)), "Open POs"]].map(([v, n]) => `<div><b>${v}</b><span>${n}</span></div>`).join("")}</div>` +
+  `<div class="fig"><h3>Lines by status</h3>${STS.map((s, i) => `<button type="button" data-k="scm" data-f="${s}"><span class="bt">${nice(s)}</span><span class="bar"><i class="c${s.split(" ")[0]}" style="width:${cntS[i] / mS * 100}%"></i></span><span class="bn">${cntS[i]}</span></button>`).join("")}</div>` +
+  `<div class="fig"><h3>Open lines by person</h3>${byP.map(([p, a]) => `<button type="button" data-k="scm" data-q="${p}"><span class="bt">${p}</span><span class="bar">${a.map((n, i) => `<i class="c${STS[i].split(" ")[0]}" style="width:${n / mP * 100}%"></i>`).join("")}</span><span class="bn">${a.reduce((x, y) => x + y, 0)}</span></button>`).join("")}<p class="lg">${STS.slice(0, 3).map(s => `<span><i class="c${s.split(" ")[0]}"></i>${nice(s)}</span>`).join("")}</p></div>` +
+  `<div class="fig"><h3>New PRs per week</h3><div class="wk">${wks.map(([d, n]) => `<div><b>${n}</b><i style="height:${n / mW * 118}px"></i>${d}</div>`).join("")}</div></div>` +
+  `<div class="fig"><h3>Open POs by supplier</h3>${byS.map(([s, n]) => `<button type="button" data-k="po" data-q="${s}"><span class="bt">${s}</span><span class="bar"><i class="cG" style="width:${n / byS[0][1] * 100}%"></i></span><span class="bn">${n}</span></button>`).join("")}</div>`;
+$("s-dash").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k; $("q-" + k).value = b.dataset.q || ""; setF(k, b.dataset.f || ""); list(k); openSheet(k, true); });
+
+/* modules, with Excel's data bars */
+const MOD = [["modImport", 1300], ["Module1 (reports)", 1263], ["modLinkLines", 684], ["modPOSync", 639], ["POTracker", 593], ["modSearch", 234], ["modButtons", 233], ["modDataFix", 199], ["modInvoice", 198], ["modUpdate", 197], ["modPdfPages", 196], ["modTrkBlock", 176]];
+$("mods").innerHTML = MOD.map(([n, v]) => `<tr><td>${n}</td><td class="n"><i class="db" style="width:${v / 1300 * 100}%"></i><span>${fmt(v)}</span></td></tr>`).join("");
 })();
 </script>
 </body>
